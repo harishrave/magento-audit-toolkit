@@ -44,7 +44,9 @@ print_info() { echo "${BLUE}[INFO]${NC} $1"; }
 usage() {
     echo "Usage: $0 [--copy] [agent]"
     echo ""
-    echo "Installs audit skills: code-audit, reproduce-step, explain-code-with-file-reference"
+    echo "Installs 10 audit skills: code-audit, security-scan, performance-scan, seo-check,"
+    echo "extension-review, frontend-review, quick-wins, reproduce-step,"
+    echo "explain-code-with-file-reference, audit-report"
     echo ""
     echo "Agents: cursor, claude, codex, copilot, gemini, junie, opencode, windsurf"
     echo ""
@@ -272,7 +274,9 @@ echo ""
 echo "Skills directory: $skills_dir"
 echo ""
 echo "Installed skills:"
-for skill in code-audit reproduce-step explain-code-with-file-reference; do
+for skill in code-audit security-scan performance-scan seo-check extension-review \
+             frontend-review quick-wins reproduce-step explain-code-with-file-reference \
+             audit-report; do
     if [ -e "$skills_dir/$skill" ]; then
         echo "  ✅ $skill"
     fi
@@ -280,9 +284,16 @@ done
 echo ""
 echo "Quick start — open a new Agent chat and type:"
 echo ""
-echo "  ${GREEN}/code-audit${NC}                          → Run full project audit"
-echo "  ${GREEN}/reproduce-step${NC} <finding>            → Reproduce a specific issue"
+echo "  ${GREEN}/code-audit${NC}                          → Full project audit"
+echo "  ${GREEN}/security-scan${NC}                       → Security-focused scan"
+echo "  ${GREEN}/performance-scan${NC}                    → Performance profiling"
+echo "  ${GREEN}/seo-check${NC}                           → SEO health check"
+echo "  ${GREEN}/extension-review${NC}                    → Extension/dependency audit"
+echo "  ${GREEN}/frontend-review${NC}                     → Theme & accessibility review"
+echo "  ${GREEN}/quick-wins${NC}                          → Low-effort, high-impact fixes"
+echo "  ${GREEN}/reproduce-step${NC} <finding>            → Verify a specific finding"
 echo "  ${GREEN}/explain-code-with-file-reference${NC}    → Explain code with file paths"
+echo "  ${GREEN}/audit-report${NC}                        → Generate client-ready report"
 echo ""
 if [ "$INSTALL_MODE" = "symlink" ]; then
     print_info "Symlinked — skills update when you git pull."
