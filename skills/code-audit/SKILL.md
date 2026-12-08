@@ -1,242 +1,238 @@
 ---
 name: code-audit
 description: >-
-  Run a structured Magento 2 / Adobe Commerce / PHP code audit on a project.
-  Scans custom modules, extensions, theme code, configuration, database schema,
-  security headers, performance patterns, and PHP best practices.
-  Produces evidence-backed findings with severity, file references, and actionable
-  recommendations. Use when the user says /code-audit, asks for a code audit,
-  technical review, health check, technical debt assessment, or security/performance review.
+  Run a Magento 2 / Adobe Commerce code audit on app/ (app/code, app/design,
+  related app/etc). Findings only — ObjectManager, core preferences, around plugins,
+  InstallSchema vs db_schema, raw SQL, deprecated APIs, N+1, checkout/catalog hot
+  paths, template OM, CSRF/controllers, coding standards, inventory. Produces
+  executive summary, health scores, finding cards for Google Docs, quick wins,
+  and roadmap. Use when the user says /code-audit, asks for a Magento code audit,
+  technical debt review, or app/code health check.
 disable-model-invocation: true
 ---
 
-# Code Audit — Magento & PHP
+# Code Audit — Magento 2 / Adobe Commerce (`app/`)
 
-Run a structured, evidence-backed audit on a Magento 2 / PHP codebase.
-Every finding must cite a **file, line, CLI output, or URL** — never invent issues.
+Run a Magento 2 / Adobe Commerce **code audit** on `app/` (`app/code`, `app/design`,
+related `app/etc`). **Findings only — do not implement fixes.**
 
 ## How to run
 
 ```
 /code-audit
+/code-audit app/code/Vendor/Module
 ```
 
-The agent will ask for the project path if not already in one.
+## Non-negotiable rules
+
+| Rule | Action |
+|---|---|
+| Evidence required | Every finding needs **file:line** or **CLI output** |
+| No evidence | Say **"Unable to verify"** |
+| Never invent | Skip unavailable checks; note in appendix |
+| Findings only | Do not implement fixes unless explicitly asked |
+| Google Doc delivery | Finding **cards** (not markdown tables) — see Doc template |
+
+## Scope (mandatory)
+
+### 1) Code quality
+
+- ObjectManager (`ObjectManager::getInstance()`, OM in non-factory code)
+- Preferences on Magento core classes
+- `around` plugins on hot paths
+- `InstallSchema` / `UpgradeSchema` vs `db_schema.xml`
+- Raw / string-built SQL
+- Deprecated APIs (`Zend_*`, legacy save patterns, etc.)
+- Large classes / god classes
+- N+1 collection / `->load()` patterns
+
+### 2) Performance / optimization
+
+- Checkout / catalog hot paths
+- Plugins on `Template` / `Action` (and similar request-wide types)
+- `ini_set` memory (or similar) in request code
+- ObjectManager in `.phtml`
+- `createBlock` / `helper()` in templates
+
+### 3) Security
+
+- CSRF / HTTP method contracts on custom controllers
+- SQL injection risk (concatenated SQL, unbound query vars)
+- Core DB / checkout preferences
+- Deploy mode (`bin/magento deploy:mode:show`)
+
+### 4) Coding standards
+
+- PHPCS Magento2 summary on `app/code` (if tool available)
+- Flag major standard violations; deep PHPCS → `/phpcs-phpstan-audit`
+
+### 5) Inventory
+
+- Magento version
+- Enabled modules in `app/code`
+- Theme(s) under `app/design`
+- ObjectManager / `->load()` occurrence counts (evidence via search)
 
 ## Audit workflow
 
-Copy and track this checklist:
-
 ```
-Audit Progress:
-- [ ] Step 1: Identify project & gather info
-- [ ] Step 2: Environment check
-- [ ] Step 3: Code quality scan
-- [ ] Step 4: Security review
-- [ ] Step 5: Performance review
-- [ ] Step 6: Extension & dependency audit
-- [ ] Step 7: Database & schema review
-- [ ] Step 8: Frontend / theme review
-- [ ] Step 9: Generate report
+Code Audit Progress:
+- [ ] Step 1: Inventory
+- [ ] Step 2: Code quality
+- [ ] Step 3: Performance / optimization
+- [ ] Step 4: Security
+- [ ] Step 5: Coding standards
+- [ ] Step 6: Deliver report (cards + roadmap)
 ```
 
-### Step 1: Identify project & gather info
-
-Determine what's available:
+### Step 1: Inventory
 
 ```bash
-# Magento version & mode
 bin/magento --version 2>/dev/null
 bin/magento deploy:mode:show 2>/dev/null
-
-# PHP version
-php -v | head -1
-
-# Module count
-bin/magento module:status 2>/dev/null | wc -l
-
-# Project structure
-ls app/code/ 2>/dev/null
-ls app/design/frontend/ 2>/dev/null
+bin/magento module:status --enabled 2>/dev/null | rg "^[A-Za-z].+_" | rg -v "^Magento_" | sort
+ls -d app/code/*/* 2>/dev/null | sort
+ls -d app/design/frontend/*/* 2>/dev/null
+# Counts
+rg -c "ObjectManager::getInstance" app/code --glob "*.php" 2>/dev/null | awk -F: '{s+=$2} END {print s+0}'
+rg -c "->load\(" app/code --glob "*.php" 2>/dev/null | awk -F: '{s+=$2} END {print s+0}'
 ```
 
-If `bin/magento` is unavailable (code-only audit), skip CLI commands and work from files.
+Also note related `app/etc` (e.g. `config.php` enabled modules) when useful.
 
-### Step 2: Environment check
-
-| Check | Command / File | What to look for |
-|---|---|---|
-| Magento version | `bin/magento --version` | Outdated minor/patch |
-| Deploy mode | `bin/magento deploy:mode:show` | Must be `production` in prod |
-| PHP version | `php -v` | Match Magento requirements |
-| Composer deps | `composer audit 2>/dev/null` | Known CVEs |
-| Outdated packages | `composer outdated --direct` | Major version gaps |
-| Indexer status | `bin/magento indexer:status` | Should not show `Reindex required` |
-| Cache status | `bin/magento cache:status` | All enabled in prod |
-| Cron | `bin/magento cron:status` or cron_schedule table | Running & not stale |
-| env.php | `app/etc/env.php` | Redis sessions, proper cache backend |
-
-### Step 3: Code quality scan
+### Step 2: Code quality
 
 ```bash
-# PHPCS with Magento2 standard
-vendor/bin/phpcs --standard=Magento2 app/code/ --report=summary 2>/dev/null
-
-# PHPStan (if available)
-vendor/bin/phpstan analyse app/code/ --level=5 2>/dev/null
+rg "ObjectManager::getInstance" app/code --glob "*.php" -n
+rg "<preference " app/code --glob "di.xml" -n
+rg "type=\"around\"|around" app/code --glob "di.xml" -n -i
+find app/code -name "InstallSchema.php" -o -name "UpgradeSchema.php" 2>/dev/null
+rg "db_schema.xml" app/code -l
+rg "->query\(|->rawQuery\(|fetchAll\(|fetchRow\(" app/code --glob "*.php" -n
+rg "Zend_" app/code --glob "*.php" -n
+find app/code -name "*.php" -exec wc -l {} + 2>/dev/null | sort -rn | head -25
+rg "->load\(|getCollection\(" app/code --glob "*.php" -n -C 2
 ```
 
-**Manual review** in `app/code/`:
-
-| Pattern | Severity | What to look for |
-|---|---|---|
-| ObjectManager direct use | High | `ObjectManager::getInstance()` outside factories |
-| Hardcoded SQL | Critical | Raw SQL in models/helpers instead of repositories |
-| Missing dependency injection | Medium | `new ClassName()` instead of constructor DI |
-| Plugin overuse | Medium | `around` plugins where `before`/`after` suffice |
-| God classes | Medium | Files > 500 lines, methods > 50 lines |
-| Missing ACL | High | Admin controllers without `_isAllowed()` |
-| Deprecated APIs | Medium | `Zend_*` usage, `\Magento\Framework\Model\AbstractModel` direct save |
-| Error suppression | Medium | `@` operator hiding exceptions |
-
-### Step 4: Security review
-
-| Check | Evidence source | Risk |
-|---|---|---|
-| Patch level | `bin/magento --version` vs Adobe APSB bulletins | RCE, data breach |
-| CSP headers | Storefront response headers | XSS if `unsafe-inline`/`unsafe-eval` |
-| Admin URL | `app/etc/env.php` → `backend.frontName` | Should not be `/admin` |
-| Encryption key | `app/etc/env.php` | Should exist, never committed to repo |
-| File permissions | `find . -perm -o+w` on sensitive dirs | Write access exposure |
-| Version disclosure | `GET /magento_version` endpoint | Attacker fingerprinting |
-| HSTS header | Response headers | Missing = SSL stripping risk |
-| SQL injection patterns | Grep for raw `$connection->query()` with variables | Data breach |
-| XSS patterns | Grep for `echo` without `escapeHtml` in templates | Session hijack |
-
-### Step 5: Performance review
-
-| Check | Evidence | Impact |
-|---|---|---|
-| Around plugins on hot paths | `di.xml` files | Checkout/catalog slowdown |
-| Collection loading in loops | `app/code/**/*.php` | N+1 query pattern |
-| Missing DB indexes | `db_schema.xml` vs query patterns | Slow queries |
-| Unoptimized images | Theme/media files | Page weight |
-| JS bundling | `requirejs-config.js` / theme config | Frontend load time |
-| Full page cache compatibility | Block cache tags in layout XML | Cache invalidation issues |
-| Heavy observers | `events.xml` on frequent events | Request latency |
-
-### Step 6: Extension & dependency audit
+### Step 3: Performance / optimization
 
 ```bash
-# List all custom & third-party modules
-bin/magento module:status --enabled | sort
-
-# Check for known vulnerable packages
-composer audit 2>/dev/null
+# Hot-path plugins (checkout / catalog / quote / interceptor targets)
+rg "Magento\\\\Checkout|Magento\\\\Quote|Magento\\\\Catalog|Magento\\\\Framework\\\\View\\\\Element\\\\Template|Magento\\\\Framework\\\\App\\\\Action" app/code --glob "di.xml" -n
+rg "ini_set\s*\(\s*['\"]memory_limit" app/code --glob "*.php" -n
+rg "ObjectManager::getInstance|ObjectManagerInterface" app/design app/code --glob "*.phtml" -n
+rg "createBlock\(|helper\(" app/design app/code --glob "*.phtml" -n
 ```
 
-Review each extension in `app/code/` and `vendor/` (non-Magento):
+### Step 4: Security
 
-- Has recent updates / active maintenance?
-- Does it override core classes (preferences in `di.xml`)?
-- Does it use deprecated patterns?
-- License compatibility?
+```bash
+# Custom controllers — HTTP methods / CSRF (FormKey / CsrfAware / HttpPost/Get interfaces)
+rg "implements |extends .*Action|HttpPostActionInterface|HttpGetActionInterface|CsrfAwareActionInterface|validateForCsrf|_validateFormKey" app/code --glob "*Controller*.php" -n
+rg "->query\(|->rawQuery\(" app/code --glob "*.php" -n -C 3
+rg "<preference .*Magento\\\\(Checkout|Quote|Framework\\\\DB|Framework\\\\Model\\\\ResourceModel)" app/code --glob "di.xml" -n
+bin/magento deploy:mode:show 2>/dev/null
+```
 
-### Step 7: Database & schema review
+### Step 5: Coding standards
 
-| Check | File / Command |
-|---|---|
-| Schema declarations | `app/code/**/etc/db_schema.xml` |
-| Missing whitelist | `app/code/**/etc/db_schema_whitelist.json` |
-| Data patches | `app/code/**/Setup/Patch/Data/*.php` |
-| Legacy install scripts | `app/code/**/Setup/InstallSchema.php` (should be migrated) |
-| Declarative schema | All new tables should use `db_schema.xml` |
-| Index coverage | Compare schema indexes vs common WHERE clauses |
+```bash
+vendor/bin/phpcs --standard=Magento2 --report=summary app/code 2>/dev/null
+```
 
-### Step 8: Frontend / theme review
+If PHPCS missing → **"Unable to verify — PHPCS not installed"**. For full static audit use `/phpcs-phpstan-audit`.
 
-| Check | Evidence |
-|---|---|
-| Theme inheritance | `theme.xml` → parent chain |
-| DOM size | Browser DevTools / page source size |
-| RequireJS overhead | Count of `<script>` tags |
-| Accessibility | Missing `alt` attributes, ARIA labels |
-| Mobile responsiveness | Viewport meta + CSS breakpoints |
-| Luma vs Hyvä | Theme type determines optimization path |
+### Step 6: Deliver report
 
-### Step 9: Generate report
+**Required deliverables:**
 
-Use the report template: [references/report-template.md](references/report-template.md)
+1. **Executive summary** with health scores (1–10)
+2. **Critical / High / Medium** findings (simple + technical where needed)
+3. **Code refs** (`file:line`) for top issues
+4. **Quick wins** + **roadmap** (Immediate / Short / Medium)
+5. **Google Docs–friendly finding cards** (not markdown tables)
 
-**Required sections:**
-1. Executive summary with health scores (1–10)
-2. Finding counts by severity
-3. Top critical/high findings table
-4. Top quick wins table
-5. Detailed findings per category
-6. Roadmap with priorities and effort (S/M/L)
+## Finding card format (required)
 
-## Finding format (required for every issue)
+Use cards — **do not use markdown tables** for findings in the Google Doc body:
 
-| Field | Required |
-|---|---|
-| Title | Yes |
-| Severity | Critical / High / Medium / Low |
-| Category | Environment / Code / Security / Performance / Extensions / Database / Frontend |
-| Evidence | File path + line, CLI output, URL, or screenshot |
-| Affected files | List of files |
-| Risk | What could go wrong |
-| Business impact | Revenue / UX / SEO / legal |
-| Recommendation | WHY → HOW → Benefit |
-| Effort | S (< 1 day) / M (1–5 days) / L (5+ days) |
-| Priority | Immediate / High / Medium / Low |
+```
+FINDING
+Title: [short specific title]
+Severity: Critical | High | Medium | Low
+Category: Code quality | Performance | Security | Coding standards | Inventory
+Simple summary: [1–2 sentences for stakeholders]
+Technical detail: [what is wrong and why it matters]
+Evidence: app/code/Vendor/Module/File.php:123
+          [optional CLI snippet]
+Risk / business impact: [plain language]
+Recommendation: WHY — … | HOW — … | Benefit — …
+Effort: S | M | L
+Priority: Immediate | Short | Medium
+```
 
-## Rules
+Duplicate one card per finding. Separate Critical, then High, then Medium.
 
-- **Never invent findings** — every issue needs evidence
-- **No evidence = "Unable to verify"** — skip and document in appendix
-- **Findings only** — do not implement fixes unless explicitly asked
-- **Be specific** — `app/code/Vendor/Module/Model/Order.php:142` not "some file"
-- **Client-ready** — output should be shareable with stakeholders
+## Inventory block (in report)
 
-## Severity reference
+```
+INVENTORY
+Magento version: …
+Deploy mode: …
+app/code modules (enabled / present): …
+Theme(s): …
+ObjectManager::getInstance hits (app/code): N
+->load( hits (app/code): N
+PHPCS summary: … or Unable to verify
+```
+
+## Health scores (1–10)
+
+Score and justify briefly:
+
+- Overall
+- Code quality
+- Performance
+- Security
+- Maintainability
+
+## Roadmap
+
+- **Immediate** (0–2 weeks)
+- **Short** (1–2 months)
+- **Medium** (3–6 months)
+
+## Severity guide
 
 | Level | Examples |
 |---|---|
-| **Critical** | Unpatched CVE, dev mode in prod, checkout broken, data loss risk |
-| **High** | Performance architecture issues, invalid indexers, raw SQL queries |
-| **Medium** | Maintainability gaps, missing indexes, best practice violations |
-| **Low** | Cleanup, documentation, cosmetic improvements |
+| Critical | Dev mode in prod; SQL injection risk; checkout-breaking core preference |
+| High | OM abuse; around plugins on checkout/catalog; raw SQL; N+1 on hot paths |
+| Medium | InstallSchema legacy; large classes; deprecated APIs; template helpers |
+| Low | Style-only / cleanup (prefer `/phpcs-phpstan-audit` for bulk sniffs) |
 
 ## Related skills
 
-| Skill | When to use |
+| Skill | When |
 |---|---|
-| `/security-scan` | Security-only audit |
-| `/performance-scan` | Performance-only audit |
-| `/seo-check` | SEO-only audit |
-| `/extension-review` | Extension/dependency audit |
-| `/frontend-review` | Theme & accessibility audit |
-| `/phpcs-phpstan-audit` | PHPCS Magento2 + PHPStan audit |
-| `/logs-review` | exception/system/debug log audit |
-| `/quick-wins` | Extract low-effort fixes |
-| `/reproduce-step` | Verify specific findings |
-| `/explain-code-with-file-reference` | Understand code before fixing |
-| `/audit-report` | Generate the final client report |
+| `/phpcs-phpstan-audit` | Deep PHPCS + PHPStan |
+| `/security-scan` | Headers / patch / broader security |
+| `/performance-scan` | Storefront weight / CWV |
+| `/reproduce-step` | Verify a finding |
+| `/explain-code-with-file-reference` | Trace a module |
+| `/audit-report` | Full multi-category client report |
+| `/quick-wins` | Effort-S extract |
 
 ## Additional resources
 
-- Full audit checklist: [references/audit-checklist.md](references/audit-checklist.md)
-- Report template: [references/report-template.md](references/report-template.md)
-
+- Checklist: [references/audit-checklist.md](references/audit-checklist.md)
+- Internal markdown template: [references/report-template.md](references/report-template.md)
+- Google Doc cards: [docs/google-doc-reports/02-code-audit.md](../../docs/google-doc-reports/02-code-audit.md)
 
 ## Google Doc output
 
-After completing this skill, also produce a **Google Doc paste-ready** report using:
+After completing this skill, produce a **Google Doc paste-ready** report using
+[02-code-audit.md](../../docs/google-doc-reports/02-code-audit.md).
 
-[02-code-audit.md](../../docs/google-doc-reports/02-code-audit.md)
-
-Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
-Output the filled body in chat under a heading: **Google Doc — paste below**.
+Use **finding cards**, not markdown tables. Output under: **Google Doc — paste below**.
 Do not invent findings.
-

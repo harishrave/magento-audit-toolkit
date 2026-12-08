@@ -2,104 +2,136 @@
 
 **Paste into Google Doc** — copy from the title line below to the end.
 
+Use **finding cards** (not markdown tables). Duplicate a FINDING block per issue.
+
 ---
 
 Code Audit Report — [Project Name]
 
-Project: [URL or path]
+Project: [path or URL]
 Audit date: [YYYY-MM-DD]
 Auditor: RaveDigital
-Scope: [Full code audit / selected categories]
-Resources: [code / CLI / URL]
+Scope: app/ (app/code, app/design, related app/etc)
+Findings only: Yes — no fixes implemented
+Resources: [code / CLI]
 Not available: [list]
 
 Executive summary
 
-[2–3 paragraphs]
+[2–3 paragraphs: overall health, dominant code risks, top recommendations]
+
 
 Health scores (1–10)
 
-Dimension | Score | Summary
---- | --- | ---
-Overall |  | 
-Code quality |  | 
-Security |  | 
-Performance |  | 
-Maintainability |  | 
+Overall: [X] — [one-line justification]
+Code quality: [X] — […]
+Performance: [X] — […]
+Security: [X] — […]
+Maintainability: [X] — […]
+
 
 Finding counts
 
-Severity | Count
---- | ---
-Critical | 
-High | 
-Medium | 
-Low | 
+Critical: [N]
+High: [N]
+Medium: [N]
+Low: [N]
 
-Top findings
 
-# | Title | Category | Severity | Priority
---- | --- | --- | --- | ---
-1 |  |  |  | 
+INVENTORY
 
-Quick wins
+Magento version: […]
+Deploy mode: […]
+app/code modules (enabled / present): […]
+Theme(s): […]
+ObjectManager::getInstance hits (app/code): [N]
+->load( hits (app/code): [N]
+PHPCS Magento2 summary: […] or Unable to verify
 
-# | Title | Effort | Benefit
---- | --- | --- | ---
-1 |  | S | 
 
-Environment
+——— CRITICAL FINDINGS ———
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-1.1 |  |  |  |  |  | 
 
-Code quality
+FINDING
+Title: [short specific title]
+Severity: Critical
+Category: [Code quality | Performance | Security | Coding standards | Inventory]
+Simple summary: [1–2 sentences for stakeholders]
+Technical detail: [what is wrong and why it matters]
+Evidence: [app/code/.../File.php:123]
+[optional CLI line]
+Risk / business impact: […]
+Recommendation: WHY — […] | HOW — […] | Benefit — […]
+Effort: S | M | L
+Priority: Immediate
 
-# | Title | Severity | Evidence | Affected files | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | --- | ---
-2.1 |  |  |  |  |  |  | 
 
-Security
+——— HIGH FINDINGS ———
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-3.1 |  |  |  |  |  | 
 
-Performance
+FINDING
+Title: […]
+Severity: High
+Category: […]
+Simple summary: […]
+Technical detail: […]
+Evidence: [file:line]
+Risk / business impact: […]
+Recommendation: WHY — […] | HOW — […] | Benefit — […]
+Effort: S | M | L
+Priority: Immediate | Short
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-4.1 |  |  |  |  |  | 
 
-Extensions
+——— MEDIUM FINDINGS ———
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-5.1 |  |  |  |  |  | 
 
-Database
+FINDING
+Title: […]
+Severity: Medium
+Category: […]
+Simple summary: […]
+Technical detail: […]
+Evidence: [file:line]
+Risk / business impact: […]
+Recommendation: WHY — […] | HOW — […] | Benefit — […]
+Effort: S | M | L
+Priority: Short | Medium
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-6.1 |  |  |  |  |  | 
 
-Frontend
+——— TOP CODE REFS ———
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-7.1 |  |  |  |  |  | 
+1. [app/code/.../File.php:123] — [issue in one line]
+2. [app/code/.../File.php:45] — […]
+3. […]
 
-Roadmap
 
-Phase | Items
---- | ---
-Immediate | 
-Short term | 
-Medium term | 
+——— QUICK WINS ———
 
-Unable to verify
-- 
+1. [Fix] — Effort S — [benefit]
+2. […]
+3. […]
 
-Commands run
-- 
+
+——— ROADMAP ———
+
+Immediate (0–2 weeks)
+- […]
+
+Short (1–2 months)
+- […]
+
+Medium (3–6 months)
+- […]
+
+
+——— UNABLE TO VERIFY ———
+
+- […]
+
+
+——— COMMANDS RUN ———
+
+- […]
+
+
+Recommendations only. Production changes require staging validation and change management.
