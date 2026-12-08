@@ -107,7 +107,7 @@ A quick win is:
 
 - Include the specific command or file to change
 - Group by category for assignment
-- Verify with `/reproduce-step` after shipping
+- Re-check the original evidence after shipping (re-run scan / log check)
 
 
 ## Google Doc output

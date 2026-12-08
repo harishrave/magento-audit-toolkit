@@ -151,7 +151,7 @@ Group by:
 1. Fix Critical / High first (security, ObjectManager, escaping, runtime types)
 2. Run phpcbf only for safe auto-fixable sniffs after review
 3. Raise PHPStan level gradually after clearing current errors
-4. Re-verify with `/reproduce-step` on the top findings
+4. Re-run PHPCS/PHPStan on the same path to confirm fixes
 
 ## Unable to verify
 
@@ -171,7 +171,7 @@ Group by:
 
 | Next step | Skill |
 |---|---|
-| Reproduce a violation | `/reproduce-step` |
+| Log error reproduce | `/reproduce-step` |
 | Explain the file | `/explain-code-with-file-reference` |
 | Include in full report | `/audit-report` |
 | Broader code review | `/code-audit` |

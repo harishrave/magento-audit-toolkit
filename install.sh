@@ -293,7 +293,7 @@ echo "  ${GREEN}/frontend-review${NC}                     → Theme & accessibil
 echo "  ${GREEN}/phpcs-phpstan-audit${NC}                 → PHPCS + PHPStan static analysis"
 echo "  ${GREEN}/logs-review${NC}                         → exception/system/debug log audit"
 echo "  ${GREEN}/quick-wins${NC}                          → Low-effort, high-impact fixes"
-echo "  ${GREEN}/reproduce-step${NC} <finding>            → Verify a specific finding"
+echo "  ${GREEN}/reproduce-step${NC} <log error>          → Explain log + reproduce steps"
 echo "  ${GREEN}/explain-code-with-file-reference${NC}    → Explain code with file paths"
 echo "  ${GREEN}/audit-report${NC}                        → Generate client-ready report"
 echo ""

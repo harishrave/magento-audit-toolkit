@@ -140,7 +140,7 @@ Map stack frames → files:
 rg "class ClassName" app/code/Vendor/Module -n
 ```
 
-Prefer confirming the file exists before citing it. Use `/reproduce-step` for deep verification.
+Prefer confirming the file exists before citing it. Use `/reproduce-step` to explain one error and get reproduce steps.
 
 ### Step 6: Write audit summary
 
