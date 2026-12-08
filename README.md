@@ -2,7 +2,7 @@
 
 AI agent skills for running structured code audits on Magento 2 / Adobe Commerce / PHP projects. Install once, then type a simple command to audit any project.
 
-> Built from real audits on **Tilbar** and **Bailey Pottery** projects at RaveDigital.
+> Built from real Magento / Adobe Commerce audit engagements at RaveDigital.
 
 ## Skills included
 
@@ -86,16 +86,16 @@ Open a new Agent chat in your project and type any command:
 | **SEO** | H1 structure, meta descriptions, JSON-LD, sitemap quality, robots.txt, image alts |
 | **Frontend** | Theme type (Luma/Hyvä), accessibility (WCAG), viewport, responsive, DOM duplication |
 
-## Real audit examples
+## Real audit benchmarks
 
-These skills include real findings and measurements from:
+Skills include anonymized measurements from past Magento engagements:
 
-**Bailey-Pottery** (External audit, Oct 2026):
+**Sample A** (external URL audit):
 - Overall health: 5.5/10 | 1 Critical, 6 High, 9 Medium
 - 1.19 MB HTML homepage | 8,696 DOM nodes | 248 scripts
 - Unverified patch level | Public `/magento_version` | Weak CSP | Missing HSTS
 
-**Tilbar** (External audit, Nov 2026):
+**Sample B** (external URL audit):
 - Overall health: 6/10 | 4 High, 8 Medium
 - 3.3 MB JS across 170 scripts | 1.16 MB render-blocking CSS | 10,831 DOM nodes
 - Checkout JS on homepage | Pinch-zoom disabled | No H1 on homepage

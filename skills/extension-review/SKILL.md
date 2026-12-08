@@ -12,8 +12,7 @@ disable-model-invocation: true
 # Extension Review — Magento Modules & Dependencies
 
 Audit all installed extensions for compatibility, security, conflicts, and maintenance.
-Based on real extension findings from Tilbar (20+ third-party modules) and
-Bailey-Pottery (10+ observed modules).
+Based on patterns from real Magento audits with large third-party extension surfaces.
 
 ## How to run
 
@@ -54,16 +53,16 @@ ls vendor/ | grep -v "magento\|composer\|autoload\|bin\|laminas\|symfony\|monolo
 
 **Categorize each module:**
 
-| Category | Examples from Tilbar | Examples from Bailey-Pottery |
+| Category | Custom-heavy store | Extension-heavy store |
 |---|---|---|
-| Custom (in-house) | Betanet_Catalog, Betanet_Checkout, Betanet_Osc | Bailey_Pottery |
-| Navigation | Ves_Megamenu + Betanet_VesMegaMenu | Ves_Megamenu / Ves_All |
-| Search | Betanet_Bloomreach | MageWorx_SearchSuiteAutocomplete |
+| Custom (in-house) | Vendor_Catalog, Vendor_Checkout, Vendor_OneStepCheckout | Vendor_CustomModule |
+| Navigation | Ves_Megamenu + Vendor_Megamenu | Ves_Megamenu / Ves_All |
+| Search | Vendor_Search | MageWorx_SearchSuiteAutocomplete |
 | Payments | PayPal_Braintree, CardknoxDevelopment_Cardknox | PayPal_Braintree, Ebizcharge |
 | Analytics | WeltPixel_GA4 | Anowave_Ec / Anowave_Ec4 |
 | Layered nav | Amasty_Shopby, Amasty_ShopbyBrand | — |
 | B2B / Quotes | Cart2Quote_Quotation, Amasty_CompanyAccount | — |
-| Other | MGS_Lookbook, Aheadworks_StoreCredit | Mageplaza, Shero |
+| Other | MGS_Lookbook, Aheadworks_StoreCredit | Mageplaza, Landofcoder |
 
 ### Step 2: Composer dependency audit
 
@@ -166,13 +165,13 @@ rg "<type name=" app/code/ --glob "di.xml" -n | \
 rg "event name=" app/code/ --glob "events.xml" -n | \
     awk -F'"' '{print $2}' | sort | uniq -c | sort -rn | head -20
 
-# reCAPTCHA stacking check (seen in Tilbar)
+# reCAPTCHA stacking check (common in custom-heavy stores)
 rg "captcha\|recaptcha" app/code/ --glob "di.xml" -n -i -l
-# Tilbar had Magento_ReCaptcha + Amasty_InvisibleCaptcha + Betanet_ReCaptcha
+# Sample B had Magento_ReCaptcha + Amasty_InvisibleCaptcha + Vendor_ReCaptcha
 ```
 
-**Real example (Tilbar):** Three reCAPTCHA modules active (Magento core,
-Amasty InvisibleCaptcha, Betanet custom). → Confirm not stacked on same forms.
+**Real example:** Three reCAPTCHA modules active (Magento core,
+Amasty InvisibleCaptcha, CustomVendor custom). → Confirm not stacked on same forms.
 
 ### Step 6: Maintenance & compatibility
 
@@ -208,7 +207,7 @@ For each third-party module, check:
 |---|---|---|
 | Megamenu HTML bloat | Ves_Megamenu duplicating content 16–32x | High |
 | Dead extension code | Ebizcharge loaded but unused | Medium |
-| Checkout JS on global pages | Betanet_Osc, Braintree on homepage | High |
+| Checkout JS on global pages | Vendor_OneStepCheckout, Braintree on homepage | High |
 | Overlapping analytics | WeltPixel_GA4 + GTM container | Medium |
 | Abandoned module paths | `/amconf/` in robots for removed Amasty | Low |
-| Legacy agency artifacts | Shero Commerce comments in robots.txt | Low |
+| Legacy agency artifacts | Prior-agency comments in robots.txt | Low |

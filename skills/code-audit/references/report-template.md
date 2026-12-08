@@ -5,7 +5,7 @@ Use this template for the final audit output.
 ---
 
 ```markdown
-# Magento Project Audit — [Project Name]
+# Magento Sample Audit — [Project Name]
 
 **Project:** [URL or project identifier]
 **Audit date:** [YYYY-MM-DD]

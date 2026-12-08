@@ -24,10 +24,10 @@ Every explanation must cite where things happen — no vague "somewhere in the c
 **Examples:**
 
 ```
-/explain-code-with-file-reference app/code/Shero/CustomCheckout
+/explain-code-with-file-reference app/code/Vendor/CustomCheckout
 /explain-code-with-file-reference how the checkout cart works in this project
 /explain-code-with-file-reference Ves/Megamenu navigation rendering
-/explain-code-with-file-reference app/code/Ebizcharge/Ebizcharge/Model/Payment.php
+/explain-code-with-file-reference app/code/Vendor/Payment/Model/Payment.php
 ```
 
 ## Explanation workflow
@@ -47,7 +47,7 @@ Determine what to explain:
 
 | Input type | Action |
 |---|---|
-| Module name (e.g., `Shero/CustomCheckout`) | Map full module structure |
+| Module name (e.g., `Vendor/CustomCheckout`) | Map full module structure |
 | File path (e.g., `Model/Payment.php`) | Explain file + trace callers/callees |
 | Feature (e.g., "checkout flow") | Find all related files across modules |
 | Class/method (e.g., `OrderExport::execute`) | Deep-dive with call chain |

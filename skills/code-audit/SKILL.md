@@ -214,14 +214,14 @@ Health scores from real audits for comparison:
 
 | Project | Overall | Perf | Security | Code | Infra | SEO | Maintain |
 |---|---|---|---|---|---|---|---|
-| **Bailey-Pottery** (external) | 5.5 | 4 | 4 | N/A | 6 | 6 | 5 |
-| **Tilbar** (external) | 6 | 4 | — | — | 6 | 6.5 | 4 |
+| **Sample A** (external) | 5.5 | 4 | 4 | N/A | 6 | 6 | 5 |
+| **Sample B** (external) | 6 | 4 | — | — | 6 | 6.5 | 4 |
 
-**Bailey-Pottery key findings:** 1 Critical (patch level), 6 High, 9 Medium, 5 Low.
+**Sample A key findings:** 1 Critical (patch level), 6 High, 9 Medium, 5 Low.
 Dominant issues: unverified patch level, 1.19 MB HTML, 8,696 DOM nodes, weak CSP,
 missing HSTS, 81 images without alt.
 
-**Tilbar key findings:** 0 Critical, 4 High, 8 Medium, 4 Low.
+**Sample B key findings:** 0 Critical, 4 High, 8 Medium, 4 Low.
 Dominant issues: 3.3 MB JS, 1.16 MB render-blocking CSS, 10,831 DOM nodes on
 collections, pinch-zoom disabled, no H1 on homepage.
 

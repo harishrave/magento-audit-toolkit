@@ -214,7 +214,7 @@ To reproduce multiple findings at once:
 
 ```
 /reproduce-step all critical findings
-/reproduce-step security findings from Bailey-Pottery audit
+/reproduce-step security findings from last audit
 ```
 
 The agent will process findings one by one, tracking progress:
@@ -229,18 +229,18 @@ Batch Reproduce Progress:
 
 ## Real reproduction examples
 
-### From Bailey-Pottery audit
+### Example: version disclosure & headers
 
 **Finding:** "Public `/magento_version` discloses edition"
 ```bash
-$ curl -s https://baileypottery.com/magento_version
+$ curl -s https://example.com/magento_version
 Magento/2.4 (Community)
 # ✅ Confirmed — returns edition string instead of 404
 ```
 
 **Finding:** "Missing HSTS header"
 ```bash
-$ curl -sI https://baileypottery.com/ | grep -i strict-transport
+$ curl -sI https://example.com/ | grep -i strict-transport
 # (empty) — ✅ Confirmed: no HSTS header present
 ```
 
@@ -251,18 +251,18 @@ document.querySelectorAll('img:not([alt]), img[alt=""]').length
 // → 81 — ✅ Confirmed
 ```
 
-### From Tilbar audit
+### Example: viewport & heading structure
 
 **Finding:** "Viewport disables pinch-zoom"
 ```bash
-$ curl -s https://www.tilbar.com/ | grep -oP 'name="viewport"[^>]*content="[^"]*"'
+$ curl -s https://example.com/ | grep -oP 'name="viewport"[^>]*content="[^"]*"'
 # content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"
 # ✅ Confirmed — user-scalable=no blocks pinch-zoom
 ```
 
 **Finding:** "No H1 on homepage"
 ```bash
-$ curl -s https://www.tilbar.com/ | grep -oiP '<h1[^>]*>.*?</h1>' | wc -l
+$ curl -s https://example.com/ | grep -oiP '<h1[^>]*>.*?</h1>' | wc -l
 # 0 — ✅ Confirmed: zero H1 tags
 ```
 

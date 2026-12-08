@@ -3,7 +3,7 @@
 Security findings from actual Magento project audits. Use as examples
 when writing findings for new audits.
 
-## Bailey-Pottery (External audit, Oct 2026)
+## Sample A (External audit, Oct 2026)
 
 | # | Title | Severity | Evidence | Recommendation |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ when writing findings for new audits.
 **Positive controls:** `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`,
 Cloudflare active, HTTP→HTTPS redirect, `/admin` → 404.
 
-## Tilbar (External audit, Nov 2026)
+## Sample B (External audit, Nov 2026)
 
 | # | Title | Severity | Evidence | Recommendation |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ invoice/quote PDFs.
 ## Common patterns across audits
 
 1. **Patch level is always #1** — both audits flagged it as top priority
-2. **Version disclosure** — `/magento_version` endpoint was public in Bailey-Pottery
+2. **Version disclosure** — `/magento_version` endpoint was public in Sample A
 3. **Headers are low-hanging fruit** — HSTS, Referrer-Policy, Permissions-Policy
 4. **CSP is usually weak** — especially on Luma/Blank sites with many extensions
 5. **Debug headers leak** — `x-magento-cache-debug` commonly left on in production

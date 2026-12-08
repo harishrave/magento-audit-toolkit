@@ -59,8 +59,8 @@ curl -s https://SITE/ | grep -oP '<html[^>]*lang="[^"]*"'
 curl -s https://SITE/ | grep -oP 'name="viewport"[^>]*content="[^"]*"'
 ```
 
-**Real example (Tilbar):** PDP meta description was template-based:
-"Shop Grand Taj Mahal Pearl Beige 48x48 Stone Look Matte Porcelain Tile at Tilebar.com"
+**Real example (Sample B):** PDP meta description was template-based:
+"Shop [Product Name] [Size] [Material] at example.com"
 → Medium finding (wastes SERP snippet opportunity).
 
 ### Step 2: Heading structure (H1)
@@ -78,10 +78,10 @@ curl -s https://SITE/ | grep -oiP '<h1[^>]*>.*?</h1>'
 - H1 should match the page topic
 - Zero H1 or multiple H1 is a finding
 
-**Real example (Tilbar):** Homepage and ceramic landing had **no H1** at all.
+**Real example (Sample B):** Homepage and ceramic landing had **no H1** at all.
 Collections page had 2 H1s including an empty one. → Medium finding.
 
-**Real example (Bailey-Pottery):** Not checked in external audit
+**Real example (Sample A):** Not checked in external audit
 (H1 presence was not explicitly flagged).
 
 ### Step 3: Image alt attributes
@@ -97,8 +97,8 @@ rg 'alt=""' app/design/ --glob "*.phtml" -n | wc -l
 ```
 
 **Real examples:**
-- **Bailey-Pottery:** 81/229 homepage images had empty/missing alt → High
-- **Tilbar:** 369/508 collection images had empty alt → Medium
+- **Sample A (external URL audit):** 81/229 homepage images had empty/missing alt → High
+- **Sample B (external URL audit):** 369/508 collection images had empty alt → Medium
 
 | Page type | Good alt rate | Finding if below |
 |---|---|---|
@@ -122,11 +122,11 @@ curl -s https://SITE/product-page.html | grep -oP '<script type="application/ld\
 | PLP | `BreadcrumbList` | `ItemList` |
 | CMS | — | `Article`, `FAQPage` |
 
-**Real example (Tilbar):** PDP had proper `Product` JSON-LD (name, sku, price, availability)
+**Real example (Sample B):** PDP had proper `Product` JSON-LD (name, sku, price, availability)
 and `BreadcrumbList`. But `aggregateRating` was missing despite TurnTo reviews being
 configured. → Medium opportunity.
 
-**Real example (Bailey-Pottery):** PDP had `Product` and `BreadcrumbList` JSON-LD
+**Real example (Sample A):** PDP had `Product` and `BreadcrumbList` JSON-LD
 with og tags and price. → Info (positive finding).
 
 ### Step 5: Canonical URLs
@@ -140,7 +140,7 @@ curl -s "https://SITE/category.html?filter_param=value" | grep -oP 'rel="canonic
 # Canonical should point to clean URL, not filtered version
 ```
 
-**Real example (Tilbar):** Faceted URL `?filter_collection=2244` correctly
+**Real example (Sample B):** Faceted URL `?filter_collection=2244` correctly
 pointed canonical at `/all-collections`. → Positive finding.
 
 ### Step 6: Sitemap analysis
@@ -162,7 +162,7 @@ curl -s https://SITE/sitemap.xml | grep -oP 'priority>[^<]*' | sort | uniq -c | 
 curl -s https://SITE/sitemap.xml | grep -c 'alt=""'
 ```
 
-**Real example (Bailey-Pottery):** Single 4.5 MB sitemap with 5,564 URLs.
+**Real example (Sample A):** Single 4.5 MB sitemap with 5,564 URLs.
 4,813 URLs had `priority=1.0`. 4,799 had empty `alt=""` in image entries.
 Non-rewritten catalog URLs included. → Multiple Medium findings.
 
@@ -192,10 +192,10 @@ curl -s https://SITE/robots.txt
 | Missing sitemap | No `Sitemap:` line | Slower discovery |
 | Dead module paths | `/amconf/` for removed Amasty | Cleanup needed |
 
-**Real example (Bailey-Pottery):** Legacy Magento 1 robots.txt with
-Shero Commerce comment, `Disallow: /*.php$`, `/amconf/` path. → Medium.
+**Real example (Sample A):** Legacy Magento 1 robots.txt with
+prior-agency comment, `Disallow: /*.php$`, `/amconf/` path. → Medium.
 
-**Real example (Tilbar):** `Crawl-delay: 30` and `Disallow: /*&` for all
+**Real example (Sample B):** `Crawl-delay: 30` and `Disallow: /*&` for all
 user agents. → Medium.
 
 ### Step 8: Crawl & URL issues
@@ -218,7 +218,7 @@ curl -sI https://www.SITE/ | grep -i "location"
 curl -sI https://SITE/ | grep -i "location"
 ```
 
-**Real example (Tilbar):** Internal menu links included tracking parameters
+**Real example (Sample B):** Internal menu links included tracking parameters
 like `?navmts&navdtts&navdtts&navdtts`. → Low finding (creates crawl waste).
 
 ### Step 9: Generate findings

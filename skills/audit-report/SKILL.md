@@ -20,7 +20,7 @@ findings from other audit skills and formats them into a deliverable.
 ```
 /audit-report
 /audit-report from current findings
-/audit-report for Bailey-Pottery
+/audit-report for current project
 /audit-report executive-summary-only
 ```
 
@@ -82,8 +82,8 @@ Info: [count]
 
 | Project | Overall | Perf | Security | Code | Infra | SEO | Maintain |
 |---|---|---|---|---|---|---|---|
-| Bailey-Pottery | 5.5 | 4 | 4 | N/A | 6 | 6 | 5 |
-| Tilbar | 6 | 4 | — | — | 6 | 6.5 | 4 |
+| Sample A | 5.5 | 4 | 4 | N/A | 6 | 6 | 5 |
+| Sample B | 6 | 4 | — | — | 6 | 6.5 | 4 |
 
 ### Step 3: Write executive summary
 
@@ -164,13 +164,13 @@ Filter all findings where Effort = S and Impact is High:
 
 **Real roadmap examples:**
 
-**Bailey-Pottery:**
+**Sample A (external URL audit):**
 - Immediate: Confirm patch + APSB26-146; block /magento_version; enable HSTS
 - Short term: Megamenu reduction; image alts; sitemap; CSP tightening
 - Medium term: CWV program; search improvements; 404 crawl
 - Long term: Hyvä evaluation; full code/DB audit with SSH access
 
-**Tilbar:**
+**Sample B (external URL audit):**
 - Immediate: bin/magento --version vs APSB26-153; remove zoom lock; add H1s
 - Short term: Critical CSS; remove checkout JS from global; OneTrust CSS; image attrs
 - Medium term: robots.txt; PDP descriptions; GTM tag diet; customer sections

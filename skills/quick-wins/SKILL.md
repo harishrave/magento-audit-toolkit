@@ -36,54 +36,54 @@ A quick win is:
 
 ### 🔒 Security quick wins
 
-| # | Fix | Command / Action | Impact | From audit |
+| # | Fix | Command / Action | Impact | Pattern |
 |---|---|---|---|---|
-| 1 | Block `/magento_version` endpoint | Nginx: `location /magento_version { return 404; }` or Cloudflare WAF rule | Stops attacker fingerprinting | Bailey-Pottery |
-| 2 | Remove `x-magento-cache-debug` header in prod | Nginx: remove `add_header X-Magento-Cache-Debug` or Varnish: unset in vcl_deliver | Hides cache internals | Bailey-Pottery |
-| 3 | Enable HSTS | Cloudflare: SSL/TLS → Edge Certificates → HSTS. Or Nginx: `add_header Strict-Transport-Security "max-age=31536000; includeSubDomains"` | Forces HTTPS, prevents SSL stripping | Bailey-Pottery |
-| 4 | Add Referrer-Policy header | `add_header Referrer-Policy "strict-origin-when-cross-origin"` | Controls referrer leakage | Bailey-Pottery |
-| 5 | Add Permissions-Policy header | `add_header Permissions-Policy "geolocation=(), camera=(), microphone=()"` | Restricts browser APIs | Bailey-Pottery |
-| 6 | Increase minimum password length | `bin/magento config:set customer/password/minimum_password_length 8` | Stronger accounts | Tilbar |
+| 1 | Block `/magento_version` endpoint | Nginx: `location /magento_version { return 404; }` or Cloudflare WAF rule | Stops attacker fingerprinting | Common |
+| 2 | Remove `x-magento-cache-debug` header in prod | Nginx: remove `add_header X-Magento-Cache-Debug` or Varnish: unset in vcl_deliver | Hides cache internals | Common |
+| 3 | Enable HSTS | Cloudflare: SSL/TLS → Edge Certificates → HSTS. Or Nginx: `add_header Strict-Transport-Security "max-age=31536000; includeSubDomains"` | Forces HTTPS, prevents SSL stripping | Common |
+| 4 | Add Referrer-Policy header | `add_header Referrer-Policy "strict-origin-when-cross-origin"` | Controls referrer leakage | Common |
+| 5 | Add Permissions-Policy header | `add_header Permissions-Policy "geolocation=(), camera=(), microphone=()"` | Restricts browser APIs | Common |
+| 6 | Increase minimum password length | `bin/magento config:set customer/password/minimum_password_length 8` | Stronger accounts | Common |
 | 7 | Confirm Magento patch level | `bin/magento --version` and compare to latest APSB | Know your exposure | Both |
 
 ### ⚡ Performance quick wins
 
-| # | Fix | Action | Impact | From audit |
+| # | Fix | Action | Impact | Pattern |
 |---|---|---|---|---|
-| 1 | Remove OneTrust inline CSS | Load stylesheet from CDN instead of inline `<style>` block | -131 KB HTML per page | Tilbar |
-| 2 | Add width/height to images | Update image view model to output dimensions | Reduces CLS | Tilbar |
+| 1 | Remove OneTrust inline CSS | Load stylesheet from CDN instead of inline `<style>` block | -131 KB HTML per page | Common |
+| 2 | Add width/height to images | Update image view model to output dimensions | Reduces CLS | Common |
 | 3 | Defer third-party scripts | Add `async` or `defer` to analytics tags | Faster interactive time | Both |
-| 4 | Gate analytics on consent | Don't load Clarity/Metricool/Bing until consent given | Less JS on first load | Bailey-Pottery |
+| 4 | Gate analytics on consent | Don't load Clarity/Metricool/Bing until consent given | Less JS on first load | Common |
 
 ### 🔍 SEO quick wins
 
-| # | Fix | Action | Impact | From audit |
+| # | Fix | Action | Impact | Pattern |
 |---|---|---|---|---|
-| 1 | Add H1 to homepage | One descriptive `<h1>` in CMS content or layout | Clearer page topic | Tilbar |
+| 1 | Add H1 to homepage | One descriptive `<h1>` in CMS content or layout | Clearer page topic | Common |
 | 2 | Fix empty image alts | Bulk-update product media alt from product names | Image search + a11y | Both |
-| 3 | Fix PDP meta description template | Use material + size + use case, not just product name | Better SERP snippets | Tilbar |
-| 4 | Remove `Crawl-delay: 30` | Edit robots.txt (Google ignores it; hurts other bots) | Faster crawling by Bing etc. | Tilbar |
-| 5 | Split oversized sitemap | Multiple sitemaps: products, categories, CMS | Better crawl signals | Bailey-Pottery |
-| 6 | Remove non-canonical URLs from sitemap | Drop `/catalog/product/view/id/123` entries | Cleaner index | Bailey-Pottery |
+| 3 | Fix PDP meta description template | Use material + size + use case, not just product name | Better SERP snippets | Common |
+| 4 | Remove `Crawl-delay: 30` | Edit robots.txt (Google ignores it; hurts other bots) | Faster crawling by Bing etc. | Common |
+| 5 | Split oversized sitemap | Multiple sitemaps: products, categories, CMS | Better crawl signals | Common |
+| 6 | Remove non-canonical URLs from sitemap | Drop `/catalog/product/view/id/123` entries | Cleaner index | Common |
 
 ### 🎨 UX / Content quick wins
 
-| # | Fix | Action | Impact | From audit |
+| # | Fix | Action | Impact | Pattern |
 |---|---|---|---|---|
-| 1 | Replace "Default welcome msg!" | Set proper greeting in Stores → Configuration → Design → Header | Professional UX | Bailey-Pottery |
-| 2 | Remove placeholder content | Delete "rewrew" from megamenu CMS block | Clean navigation | Bailey-Pottery |
-| 3 | Fix social icon accessible names | Rename SVG `<title>` from "Facebook Icon 2" to "Facebook" | Accessibility | Bailey-Pottery |
-| 4 | Remove pinch-zoom block | Change viewport to `width=device-width, initial-scale=1` (remove `user-scalable=no`) | WCAG 1.4.4 compliance | Tilbar |
-| 5 | Fix product image link names | Update PLP template so image links use product name, not inline CSS | Screen reader UX | Bailey-Pottery |
+| 1 | Replace "Default welcome msg!" | Set proper greeting in Stores → Configuration → Design → Header | Professional UX | Common |
+| 2 | Remove placeholder content | Delete "rewrew" from megamenu CMS block | Clean navigation | Common |
+| 3 | Fix social icon accessible names | Rename SVG `<title>` from "Facebook Icon 2" to "Facebook" | Accessibility | Common |
+| 4 | Remove pinch-zoom block | Change viewport to `width=device-width, initial-scale=1` (remove `user-scalable=no`) | WCAG 1.4.4 compliance | Common |
+| 5 | Fix product image link names | Update PLP template so image links use product name, not inline CSS | Screen reader UX | Common |
 
 ### 🧹 Cleanup quick wins
 
-| # | Fix | Action | Impact | From audit |
+| # | Fix | Action | Impact | Pattern |
 |---|---|---|---|---|
-| 1 | Modernize robots.txt | Rebuild from Magento 2.4 defaults, remove legacy rules | Proper crawl control | Bailey-Pottery |
-| 2 | Remove dead extension paths | Drop `/amconf/` Disallow if Amasty removed | Cleaner robots.txt | Bailey-Pottery |
-| 3 | Remove tracking params from internal links | Strip `?navmts&navdtts` from menu/footer links | Less crawl waste | Tilbar |
-| 4 | Confirm dead extension code | Check if Ebizcharge is active or dead code | Module cleanup | Bailey-Pottery |
+| 1 | Modernize robots.txt | Rebuild from Magento 2.4 defaults, remove legacy rules | Proper crawl control | Common |
+| 2 | Remove dead extension paths | Drop `/amconf/` Disallow if Amasty removed | Cleaner robots.txt | Common |
+| 3 | Remove tracking params from internal links | Strip `?navmts&navdtts` from menu/footer links | Less crawl waste | Common |
+| 4 | Confirm dead extension code | Check if Ebizcharge is active or dead code | Module cleanup | Common |
 
 ## Workflow
 

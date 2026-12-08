@@ -70,7 +70,7 @@ Based on Adobe frontend-core guidance and real audit measurements.
 
 ## Real measurements
 
-### Bailey-Pottery (Oct 2026)
+### Sample A (Oct 2026)
 
 | Page | HTML decoded | DOM nodes | Scripts | Load |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Based on Adobe frontend-core guidance and real audit measurements.
 | PDP | 1.18 MB | — | — | — |
 | Login | 1.13 MB | — | — | — |
 
-### Tilbar (Nov 2026)
+### Sample B (Nov 2026)
 
 | Page | HTML decoded | DOM nodes | Scripts | Load |
 |---|---|---|---|---|

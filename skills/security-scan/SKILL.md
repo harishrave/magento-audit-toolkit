@@ -12,7 +12,7 @@ disable-model-invocation: true
 # Security Scan — Magento & PHP
 
 Focused security audit. Checks the most common vulnerabilities found in
-real Magento audits (Bailey-Pottery, Tilbar, and similar projects).
+real Magento audit engagements.
 
 ## How to run
 
@@ -38,7 +38,7 @@ Security Scan Progress:
 
 ### Step 1: Patch level & Adobe bulletins
 
-**This is the #1 priority.** Both Bailey-Pottery and Tilbar audits had unverified
+**This is the #1 priority.** Multiple real Magento audits had unverified
 patch levels as the top finding.
 
 ```bash
@@ -77,7 +77,7 @@ curl -sI https://SITE/ 2>/dev/null | grep -iE \
 
 **Required headers checklist:**
 
-| Header | Expected | Bailey-Pottery | Tilbar |
+| Header | Expected | Sample A | Sample B |
 |---|---|---|---|
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | ❌ Missing | Unable to verify (Cloudflare challenge) |
 | `X-Frame-Options` | `SAMEORIGIN` | ✅ Present | ✅ (challenge response) |
@@ -105,7 +105,7 @@ curl -sI https://SITE/ | grep -i "^server:"
 curl -s https://SITE/ | grep -oP 'static/version\d+'
 ```
 
-**Real example (Bailey-Pottery):**
+**Real example (Sample A):**
 - `/magento_version` returned `Magento/2.4 (Community)` → High finding
 - `x-magento-cache-debug: HIT` exposed → Medium finding
 
@@ -129,7 +129,7 @@ curl -s https://SITE/ | grep -i "content-security-policy"
 | `frame-src` | `*` | Clickjacking |
 | `form-action` | `*` | Form hijacking |
 
-**Real example (Bailey-Pottery):** CSP allowed `'unsafe-inline'`, `'unsafe-eval'`,
+**Real example (Sample A):** CSP allowed `'unsafe-inline'`, `'unsafe-eval'`,
 and `*` wildcards in multiple directives → High finding.
 
 ### Step 5: Admin security
@@ -152,7 +152,7 @@ bin/magento config:show admin/security/password_lifetime 2>/dev/null
 bin/magento config:show customer/password/minimum_password_length 2>/dev/null
 ```
 
-**Real example (Tilbar):** Account UI stated 6-character password minimum
+**Real example (Sample B):** Account UI stated 6-character password minimum
 → Medium finding (should be at least 8).
 
 ### Step 6: Code-level security patterns
@@ -222,4 +222,4 @@ Output format per finding:
 ## Real audit examples
 
 See [references/real-findings.md](references/real-findings.md) for findings from
-Bailey-Pottery and Tilbar audits.
+real Magento audits.

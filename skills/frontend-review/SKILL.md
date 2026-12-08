@@ -63,14 +63,14 @@ curl -s https://SITE/ | grep -c "react\|React"           # > 0 = possibly PWA St
 | Custom Blank child | RequireJS + Knockout + jQuery | Same as Luma; check customization depth |
 
 **Real examples:**
-- **Bailey-Pottery:** `baileypot/luma_child` (Luma-based) → Strategic High finding
-- **Tilbar:** `Betanet/tilebar` (Blank-based custom) → Maintainability 4/10
+- **Sample A (external URL audit):** `Vendor/luma_child` (Luma-based) → Strategic High finding
+- **Sample B (external URL audit):** `Vendor/custom_theme` (Blank-based custom) → Maintainability 4/10
 
 ### Step 2: DOM & markup analysis
 
 **Measure per page:**
 
-| Metric | How to check | Good | Tilbar | Bailey-Pottery |
+| Metric | How to check | Good | Common | Common |
 |---|---|---|---|---|
 | DOM nodes | `document.querySelectorAll('*').length` | < 1,500 | **10,831** | **8,696** |
 | HTML decoded | `curl -s URL \| wc -c` | < 200 KB | **2.6 MB** | **1.19 MB** |
@@ -85,8 +85,8 @@ curl -s https://SITE/ | grep -oc "menu-item-name"
 # If > 2, likely duplicated for responsive versions
 ```
 
-**Real example (Bailey-Pottery):** "Velvet Series" appeared 16 times,
-"Teachers Palette" 32 times in homepage HTML due to Ves_Megamenu
+**Real example (Sample A):** "[Category Name]" appeared 16 times,
+"[Brand Name]" 32 times in homepage HTML due to Ves_Megamenu
 duplicating content for different breakpoints. → High finding.
 
 ### Step 3: Accessibility (WCAG)
@@ -111,11 +111,11 @@ curl -s https://SITE/ | grep -i "skip.*content\|skip.*main"
 
 | Issue | WCAG | Severity | Real example |
 |---|---|---|---|
-| Pinch-zoom disabled | 1.4.4 | High | Tilbar: `user-scalable=no` |
-| Images without alt | 1.1.1 | High | Bailey-Pottery: 81 images |
-| Links with CSS as name | 2.4.4 | Medium | Bailey-Pottery: product image links |
-| SVG icons without title | 1.1.1 | Low | Bailey-Pottery: "Facebook Icon 2" |
-| Empty H1 tags | 1.3.1 | Medium | Tilbar: empty H1 on collections |
+| Pinch-zoom disabled | 1.4.4 | High | Sample B: `user-scalable=no` |
+| Images without alt | 1.1.1 | High | Sample A: 81 images |
+| Links with CSS as name | 2.4.4 | Medium | Sample A: product image links |
+| SVG icons without title | 1.1.1 | Low | Sample A: "Facebook Icon 2" |
+| Empty H1 tags | 1.3.1 | Medium | Sample B: empty H1 on collections |
 
 ### Step 4: Responsive & viewport
 
@@ -134,7 +134,7 @@ grep -r "min-width\|max-width\|@media" app/design/ --include="*.less" --include=
 | `width=device-width, initial-scale=1` | ✅ Good |
 | `width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no` | ❌ Blocks zoom |
 
-**Real example (Tilbar):** Viewport had `maximum-scale=1.0, user-scalable=no`.
+**Real example (Sample B):** Viewport had `maximum-scale=1.0, user-scalable=no`.
 → High finding (WCAG 1.4.4 violation).
 
 **Blank/Luma responsive split:**
@@ -163,7 +163,7 @@ curl -s https://SITE/ | grep -c '<script'
 
 | Check | Good | Bad |
 |---|---|---|
-| Checkout JS on homepage | Not loaded | Loaded (Tilbar issue) |
+| Checkout JS on homepage | Not loaded | Loaded (common issue) |
 | JS minification | `*.min.js` present | Unminified files |
 | RequireJS resolver | `requirejs-min-resolver.min.js` | Missing |
 | Basic JS merge with HTTP/2 | Off | On (Adobe says don't) |
@@ -184,7 +184,7 @@ find app/design -name "*.xml" -path "*/layout/*" 2>/dev/null | wc -l
 rg "data-bind=" app/design/ --glob "*.phtml" -n | wc -l
 ```
 
-**Real example (Bailey-Pottery):** Knockout binding for welcome message:
+**Real example (Sample A):** Knockout binding for welcome message:
 `data-bind="text: 'Default welcome msg!'"` duplicated in DOM. → Medium.
 
 ### Step 7: UX issues & content QA
@@ -195,7 +195,7 @@ rg "data-bind=" app/design/ --glob "*.phtml" -n | wc -l
 rg -i "lorem ipsum\|default welcome\|test test\|placeholder\|todo\|fixme\|rewrew" \
     app/design/ app/code/ --glob "*.phtml" --glob "*.xml" -n 2>/dev/null
 
-# Check for Constant Contact errors (seen in Bailey-Pottery)
+# Check for Constant Contact errors (common third-party widget issue)
 curl -s https://SITE/ | grep -i "operation timed out\|error\|undefined"
 ```
 
@@ -203,12 +203,12 @@ curl -s https://SITE/ | grep -i "operation timed out\|error\|undefined"
 
 | Finding | Project | Severity |
 |---|---|---|
-| "Default welcome msg!" still showing | Bailey-Pottery | Medium |
-| Placeholder text "rewrew" in megamenu | Bailey-Pottery | Medium |
-| Constant Contact widget timeout errors in DOM | Bailey-Pottery | Low |
-| Product image link names are inline CSS | Bailey-Pottery | Medium |
-| Social icons with wrong titles ("Facebook Icon 2") | Bailey-Pottery | Low |
-| Dense specialty catalog needs better search/filters | Bailey-Pottery | Info |
+| "Default welcome msg!" still showing | Common | Medium |
+| Placeholder text "rewrew" in megamenu | Common | Medium |
+| Constant Contact widget timeout errors in DOM | Common | Low |
+| Product image link names are inline CSS | Common | Medium |
+| Social icons with wrong titles ("Facebook Icon 2") | Common | Low |
+| Dense specialty catalog needs better search/filters | Common | Info |
 
 ### Step 8: Generate findings
 
@@ -233,5 +233,5 @@ Based on the theme type, recommend a path:
 |---|---|---|
 | Luma child, heavy | Evaluate Hyvä migration | CWV targets aggressive, budget allows |
 | Luma child, light | Optimize in place | Adequate performance with tuning |
-| Blank custom, heavy | Cut JS/CSS first, then evaluate | Tilbar approach |
+| Blank custom, heavy | Cut JS/CSS first, then evaluate | optimize-first approach |
 | Hyvä | Optimize further | Already on modern stack |

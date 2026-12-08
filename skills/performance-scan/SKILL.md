@@ -12,7 +12,7 @@ disable-model-invocation: true
 # Performance Scan — Magento & PHP
 
 Focused performance audit. Measures the metrics that matter most for
-Magento storefronts based on real findings from Tilbar and Bailey-Pottery.
+Magento storefronts based on patterns from real Magento audit engagements.
 
 ## How to run
 
@@ -68,7 +68,7 @@ curl -sI https://SITE/page | grep -i content-length
 
 **Thresholds from real audits:**
 
-| Metric | Good | Warning | Critical | Bailey-Pottery | Tilbar |
+| Metric | Good | Warning | Critical | Sample A | Sample B |
 |---|---|---|---|---|---|
 | HTML decoded | < 200 KB | 200–500 KB | > 500 KB | **1.19 MB** (home) | **496 KB** (home) |
 | DOM nodes | < 1,500 | 1,500–5,000 | > 5,000 | **8,696** (home) | **10,831** (collections) |
@@ -91,10 +91,10 @@ rg "deps" app/code/ --glob "requirejs-config.js" -n
 # Look for bundle_*.js files or requirejs-min-resolver.min.js
 ```
 
-**Real example (Tilbar):** ~3.3 MB decoded JS across 140–170 scripts on every page.
+**Real example (Sample B):** ~3.3 MB decoded JS across 140–170 scripts on every page.
 Checkout, payment, and quotation modules loaded on the homepage. → High finding.
 
-**Real example (Bailey-Pottery):** 248 scripts on homepage. → High finding.
+**Real example (Sample A):** 248 scripts on homepage. → High finding.
 
 **Common JS offenders:**
 
@@ -103,7 +103,7 @@ Checkout, payment, and quotation modules loaded on the homepage. → High findin
 | `Magento_Checkout/*` | Cart/checkout only |
 | `PayPal_Braintree/*` | Checkout only |
 | `Cart2Quote_Quotation/*` | Quote/checkout only |
-| `Betanet_Osc/*` (one-step checkout) | Checkout only |
+| `Vendor_OneStepCheckout/*` (one-step checkout) | Checkout only |
 | `Magento_Bundle/*` | Bundle PDP only |
 
 ### Step 3: CSS analysis
@@ -120,7 +120,7 @@ find pub/static -name "styles-m.min.css" -exec wc -c {} + 2>/dev/null | head -5
 find pub/static -name "styles-l.min.css" -exec wc -c {} + 2>/dev/null | head -5
 ```
 
-**Real example (Tilbar):** `styles-m.min.css` was **1.16 MB decoded** and render-blocking
+**Real example (Sample B):** `styles-m.min.css` was **1.16 MB decoded** and render-blocking
 (`media="all"`). No CSS critical path enabled. → High finding.
 
 | CSS metric | Good | Bad |
@@ -130,7 +130,7 @@ find pub/static -name "styles-l.min.css" -exec wc -c {} + 2>/dev/null | head -5
 | Render-blocking sheets | 1–2 | > 3 |
 | Inline CSS blocks | < 10 KB | > 50 KB |
 
-**Real example (Tilbar):** OneTrust injected 131 KB of inline CSS. → Medium finding.
+**Real example (Sample B):** OneTrust injected 131 KB of inline CSS. → Medium finding.
 
 ### Step 4: Image optimization
 
@@ -152,8 +152,8 @@ curl -s https://SITE/ | grep -oP 'src="[^"]*"' | head -20
 ```
 
 **Real examples:**
-- **Tilbar:** 199/229 homepage images missing width/height → Medium
-- **Bailey-Pottery:** 81 images with no alt on homepage → High
+- **Sample B (external URL audit):** 199/229 homepage images missing width/height → Medium
+- **Sample A (external URL audit):** 81 images with no alt on homepage → High
 
 ### Step 5: Third-party scripts
 
@@ -169,7 +169,7 @@ Identify and categorize all third-party scripts:
 | Email | Constant Contact, Listrak | Defer; check for errors |
 | Other | Grin SDK, reCAPTCHA | Load where needed only |
 
-**Real example (Bailey-Pottery):** Clarity, GTM, GA, Bing, Facebook, Metricool,
+**Real example (Sample A):** Clarity, GTM, GA, Bing, Facebook, Metricool,
 CookieYes, Constant Contact, Braintree, reCAPTCHA, Network Solutions seal
 — all loaded on every page. → Medium finding.
 
@@ -206,7 +206,7 @@ rg "->load\(\)" app/code/ --glob "*.php" -n -C 3 | grep -B3 "foreach\|while\|for
 
 # Customer data sections (should be minimal)
 rg "section" app/code/ --glob "sections.xml" -n
-# 22 sections in Tilbar was flagged as Medium
+# 22 sections in Sample B was flagged as Medium
 
 # Missing database indexes
 rg "<index " app/code/ --glob "db_schema.xml" -n
