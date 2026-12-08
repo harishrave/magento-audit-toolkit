@@ -256,15 +256,3 @@ When **No**: leave **Aheadworks replacement Extension** and **Notes** blank.
 ## Additional resources
 
 - CSV columns, enums, examples: [references/hyva-csv-spec.md](references/hyva-csv-spec.md)
-
-
-## Google Doc output
-
-After completing this skill, also produce a **Google Doc paste-ready** report using:
-
-[06-extension-review.md](../../docs/google-doc-reports/06-extension-review.md)
-
-Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
-Output the filled body in chat under a heading: **Google Doc — paste below**.
-Do not invent findings.
-
