@@ -26,8 +26,10 @@ a **step-by-step proof** that can be shared with the team or client.
 ```
 /reproduce-step ObjectManager direct usage in OrderExport module
 /reproduce-step CSP allows unsafe-inline
-/reproduce-step megamenu duplicated HTML
-/reproduce-step missing db_schema_whitelist.json
+/reproduce-step PHPCS Magento2 errors in app/code/Vendor/Module
+/reproduce-step PHPStan undefined method in Checkout
+/reproduce-step exception.log payment gateway timeout
+/reproduce-step system.log cron indexer failure
 ```
 
 If no finding is specified, the agent will ask what to reproduce.
@@ -129,6 +131,36 @@ rg 'alt=""' app/design/ --glob "*.phtml" -n
 rg '<img ' app/design/ --glob "*.phtml" -n | grep -v 'alt='
 ```
 
+**PHPCS / PHPStan findings:**
+```bash
+# Re-run PHPCS on the cited file or module
+vendor/bin/phpcs --standard=Magento2 path/to/File.php
+vendor/bin/phpcs --standard=Magento2 --report=summary app/code/Vendor/Module
+
+# Re-run PHPStan on the cited path
+vendor/bin/phpstan analyse path/to/File.php --level=5
+vendor/bin/phpstan analyse app/code/Vendor/Module -c phpstan.neon 2>/dev/null
+
+# Confirm sniff / error still present
+vendor/bin/phpcs --standard=Magento2 path/to/File.php | rg "SniffName|line "
+```
+
+**Log findings (exception / system / payment / cron):**
+```bash
+# Confirm the message still appears
+rg -n "EXCEPTION_MESSAGE_OR_CLASS" var/log/exception.log | tail -20
+rg -n "ERROR_FINGERPRINT" var/log/system.log | tail -20
+
+# Show surrounding context for one occurrence
+rg -n -C 15 "EXCEPTION_MESSAGE_OR_CLASS" var/log/exception.log | tail -80
+
+# Map stack frame to code
+rg "ClassName" app/code/ -n --glob "*.php" | head -20
+
+# Related Magento report dump (if report ID mentioned)
+ls -lt var/report 2>/dev/null | head -10
+```
+
 ### Step 3: Reproduce / confirm the issue
 
 **For code issues:**
@@ -136,6 +168,19 @@ rg '<img ' app/design/ --glob "*.phtml" -n | grep -v 'alt='
 2. Read surrounding context (5–10 lines before/after)
 3. Confirm the pattern matches the finding
 4. Check if it's actually used (not dead code)
+
+**For PHPCS / PHPStan findings:**
+1. Re-run the tool on the exact file/module from the finding
+2. Confirm the sniff code or PHPStan error is still reported
+3. Open the cited file:line and verify the rule matches the code
+4. Note if auto-fixable (`phpcbf`) vs requires manual change
+
+**For log findings:**
+1. Confirm the fingerprint still exists in the log (or note it rotated away)
+2. Capture timestamp + count of recent occurrences
+3. Map stack frames to `app/code` / module files that exist
+4. Identify likely trigger path (checkout, cron, admin, API)
+5. Do not paste secrets / PII into the reproduction write-up
 
 **For runtime issues:**
 1. Check if the site/feature is accessible
@@ -246,6 +291,24 @@ document.querySelectorAll('h1').length
 rg "ObjectManager::getInstance" app/code/ --glob "*.php" -n -C 2
 ```
 
+**PHPCS finding:**
+```bash
+vendor/bin/phpcs --standard=Magento2 app/code/Vendor/Module/Model/Example.php
+# Confirm sniff + line, then open the file at that line
+```
+
+**PHPStan finding:**
+```bash
+vendor/bin/phpstan analyse app/code/Vendor/Module/Model/Example.php --level=5
+# Confirm error text, then open the cited file:line
+```
+
+**Log finding:**
+```bash
+rg -n -C 20 "UniqueExceptionMessage" var/log/exception.log | tail -100
+rg "Vendor\\\\Module\\\\Model\\\\Example" app/code/ -n
+```
+
 Document each result as Confirmed / Partial / Not found with the exact evidence.
 
 ## Related skills
@@ -253,6 +316,8 @@ Document each result as Confirmed / Partial / Not found with the exact evidence.
 | After reproducing | Use |
 |---|---|
 | Need to fix the issue | `/code-audit` for context, then implement |
+| Static analysis source finding | `/phpcs-phpstan-audit` |
+| Log source finding | `/logs-review` |
 | Need to understand the code | `/explain-code-with-file-reference` |
 | Ready to compile report | `/audit-report` |
 | Want quick wins only | `/quick-wins` |
@@ -262,5 +327,7 @@ Document each result as Confirmed / Partial / Not found with the exact evidence.
 - Always check if the code is actually **executed** (not dead code)
 - For frontend issues, test both cached and uncached pages
 - For security headers, test the actual production URL, not local
+- For PHPCS/PHPStan, re-run the tool — do not trust a stale report alone
+- For logs, prefer recent occurrences; note if the file was rotated
 - When a finding says "Unable to verify", try alternative evidence sources
-- Save reproduction evidence (screenshots, CLI output) for the report
+- Save reproduction evidence (CLI output, redacted log excerpts) for the report

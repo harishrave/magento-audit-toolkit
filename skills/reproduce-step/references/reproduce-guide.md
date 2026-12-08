@@ -142,10 +142,57 @@ rg -i "lorem ipsum|default welcome|placeholder|todo|fixme|test test" app/design/
 rg -i "lorem ipsum|default welcome|placeholder|todo|fixme" app/code/ --glob "*.phtml" -n
 ```
 
+## PHPCS / PHPStan findings
+
+### Reconfirm a PHPCS violation
+```bash
+vendor/bin/phpcs --standard=Magento2 path/to/File.php
+vendor/bin/phpcs --standard=Magento2 --report=summary app/code/Vendor/Module
+```
+**Confirm:** Same sniff code + line still reported. Open the file and verify the rule matches.
+
+### Reconfirm a PHPStan error
+```bash
+vendor/bin/phpstan analyse path/to/File.php --level=5
+vendor/bin/phpstan analyse app/code/Vendor/Module -c phpstan.neon 2>/dev/null
+```
+**Confirm:** Same error text / file:line. Check whether the symbol exists or types are wrong.
+
+### Check if PHPCS issue is auto-fixable
+```bash
+# Audit only — do not apply unless user asks
+vendor/bin/phpcbf --standard=Magento2 --dry-run path/to/File.php 2>/dev/null || true
+```
+
+## Log findings
+
+### Exception still present
+```bash
+rg -n "ExceptionClassOrMessage" var/log/exception.log | tail -20
+rg -n -C 20 "ExceptionClassOrMessage" var/log/exception.log | tail -100
+```
+
+### System / payment / cron logs
+```bash
+rg -n -i "error|exception|failed" var/log/system.log | tail -50
+rg -n -i "error|fail|decline|timeout" var/log/*payment*.log 2>/dev/null | tail -50
+rg -n -i "error|exception|failed" var/log/*cron*.log 2>/dev/null | tail -50
+```
+
+### Map stack to code
+```bash
+rg "Vendor\\\\Module\\\\ClassName|Vendor/Module" app/code/ -n --glob "*.php" | head -20
+ls -lt var/report 2>/dev/null | head -10
+```
+
+**Confirm:** Message frequency, timestamps, and that cited files exist. Redact secrets/PII.
+
 ## Verification tips
 
 1. **Always check if code is reachable** — search for class usage in DI, layout, routes
 2. **For URL-based checks** — test both HTTP and HTTPS, with and without `www`
 3. **For cache-dependent issues** — test with `?_=nocache` or after `bin/magento cache:flush`
 4. **For theme issues** — verify which store view / theme is active
-5. **Save evidence** — copy CLI output, take screenshots, note timestamps
+5. **For PHPCS/PHPStan** — re-run the tool on the exact path; do not trust stale reports alone
+6. **For logs** — prefer recent hits; note if logs rotated or are empty
+7. **Save evidence** — copy CLI output, redacted log excerpts, note timestamps

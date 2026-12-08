@@ -44,9 +44,9 @@ print_info() { echo "${BLUE}[INFO]${NC} $1"; }
 usage() {
     echo "Usage: $0 [--copy] [agent]"
     echo ""
-    echo "Installs 10 audit skills: code-audit, security-scan, performance-scan, seo-check,"
-    echo "extension-review, frontend-review, quick-wins, reproduce-step,"
-    echo "explain-code-with-file-reference, audit-report"
+    echo "Installs audit skills: code-audit, security-scan, performance-scan, seo-check,"
+    echo "extension-review, frontend-review, phpcs-phpstan-audit, logs-review,"
+    echo "quick-wins, reproduce-step, explain-code-with-file-reference, audit-report"
     echo ""
     echo "Agents: cursor, claude, codex, copilot, gemini, junie, opencode, windsurf"
     echo ""
@@ -275,8 +275,8 @@ echo "Skills directory: $skills_dir"
 echo ""
 echo "Installed skills:"
 for skill in code-audit security-scan performance-scan seo-check extension-review \
-             frontend-review quick-wins reproduce-step explain-code-with-file-reference \
-             audit-report; do
+             frontend-review phpcs-phpstan-audit logs-review quick-wins reproduce-step \
+             explain-code-with-file-reference audit-report; do
     if [ -e "$skills_dir/$skill" ]; then
         echo "  ✅ $skill"
     fi
@@ -290,6 +290,8 @@ echo "  ${GREEN}/performance-scan${NC}                    → Performance profil
 echo "  ${GREEN}/seo-check${NC}                           → SEO health check"
 echo "  ${GREEN}/extension-review${NC}                    → Extension/dependency audit"
 echo "  ${GREEN}/frontend-review${NC}                     → Theme & accessibility review"
+echo "  ${GREEN}/phpcs-phpstan-audit${NC}                 → PHPCS + PHPStan static analysis"
+echo "  ${GREEN}/logs-review${NC}                         → exception/system/debug log audit"
 echo "  ${GREEN}/quick-wins${NC}                          → Low-effort, high-impact fixes"
 echo "  ${GREEN}/reproduce-step${NC} <finding>            → Verify a specific finding"
 echo "  ${GREEN}/explain-code-with-file-reference${NC}    → Explain code with file paths"

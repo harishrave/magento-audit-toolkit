@@ -217,6 +217,8 @@ Use the report template: [references/report-template.md](references/report-templ
 | `/seo-check` | SEO-only audit |
 | `/extension-review` | Extension/dependency audit |
 | `/frontend-review` | Theme & accessibility audit |
+| `/phpcs-phpstan-audit` | PHPCS Magento2 + PHPStan audit |
+| `/logs-review` | exception/system/debug log audit |
 | `/quick-wins` | Extract low-effort fixes |
 | `/reproduce-step` | Verify specific findings |
 | `/explain-code-with-file-reference` | Understand code before fixing |

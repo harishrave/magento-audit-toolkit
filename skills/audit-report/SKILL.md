@@ -3,7 +3,8 @@ name: audit-report
 description: >-
   Generate a formatted, client-ready audit report from findings. Compiles findings
   from /code-audit, /security-scan, /performance-scan, /seo-check, /extension-review,
-  and /frontend-review into an executive summary with health scores, finding tables,
+  /frontend-review, /phpcs-phpstan-audit, and /logs-review into an executive summary
+  with health scores, finding tables,
   quick wins, and a prioritized roadmap.
   Use when the user says /audit-report, asks to generate a report, compile findings,
   create the final audit document, or produce a client deliverable.
@@ -45,6 +46,8 @@ Report Progress:
 | `/seo-check` | SEO |
 | `/extension-review` | Extensions |
 | `/frontend-review` | Frontend |
+| `/phpcs-phpstan-audit` | Code quality / static analysis |
+| `/logs-review` | Operations / stability (logs) |
 | `/quick-wins` | Quick wins table |
 
 If only some skills were run, include those sections and mark others as not in scope.

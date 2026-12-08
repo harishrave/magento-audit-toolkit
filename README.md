@@ -14,8 +14,10 @@ AI agent skills for running structured code audits on Magento 2 / Adobe Commerce
 | `/seo-check` | [seo-check](skills/seo-check/) | SEO health — H1 tags, meta, alt attributes, JSON-LD, sitemap, robots.txt |
 | `/extension-review` | [extension-review](skills/extension-review/) | Extension audit — compatibility, conflicts, core overrides, maintenance status |
 | `/frontend-review` | [frontend-review](skills/frontend-review/) | Frontend & UX — theme architecture, WCAG accessibility, responsive, DOM complexity |
+| `/phpcs-phpstan-audit` | [phpcs-phpstan-audit](skills/phpcs-phpstan-audit/) | Static analysis — PHPCS Magento2 + PHPStan summary, patterns, module breakdown |
+| `/logs-review` | [logs-review](skills/logs-review/) | Log audit — exception.log, system.log, debug, payment, cron; recurring error clusters |
 | `/quick-wins` | [quick-wins](skills/quick-wins/) | Low-effort fixes — security hardening, placeholder cleanup, header fixes, accessibility |
-| `/reproduce-step` | [reproduce-step](skills/reproduce-step/) | Verify findings — step-by-step reproduction with evidence and file references |
+| `/reproduce-step` | [reproduce-step](skills/reproduce-step/) | Verify findings — including PHPCS/PHPStan and log evidence step by step |
 | `/explain-code-with-file-reference` | [explain-code-with-file-reference](skills/explain-code-with-file-reference/) | Code walkthrough — trace execution flow with exact file paths and line numbers |
 | `/audit-report` | [audit-report](skills/audit-report/) | Generate report — compile findings into client-ready document with health scores |
 
@@ -63,6 +65,8 @@ Open a new Agent chat in your project and type any command:
 /seo-check                               → SEO health check
 /extension-review                        → Extension/dependency audit
 /frontend-review                         → Theme & accessibility review
+/phpcs-phpstan-audit                     → PHPCS Magento2 + PHPStan audit
+/logs-review                             → exception / system / debug log audit
 ```
 
 ### After the audit
@@ -70,7 +74,9 @@ Open a new Agent chat in your project and type any command:
 ```
 /quick-wins                              → Extract low-effort, high-impact fixes
 /reproduce-step CSP allows unsafe-inline → Verify a specific finding
-/explain-code-with-file-reference Ves/Megamenu → Understand how code works
+/reproduce-step PHPCS errors in Vendor/Module → Reconfirm static analysis finding
+/reproduce-step exception.log checkout fatal → Reconfirm log finding
+/explain-code-with-file-reference Vendor/Module → Understand how code works
 ```
 
 ## What gets audited
@@ -79,6 +85,8 @@ Open a new Agent chat in your project and type any command:
 |---|---|
 | **Environment** | Magento version, PHP, deploy mode, composer audit, indexers, cron |
 | **Code quality** | ObjectManager usage, raw SQL, DI violations, god classes, PHPCS, PHPStan |
+| **Static analysis** | PHPCS Magento2 errors/warnings, PHPStan level errors, module breakdown |
+| **Logs** | exception.log, system.log, debug.log, payment/cron logs, recurring clusters |
 | **Security** | Patch level vs APSB bulletins, CSP headers, HSTS, version disclosure, XSS, admin ACL |
 | **Performance** | DOM size, HTML weight, JS/CSS payload, script count, third-party overhead, FPC |
 | **Extensions** | Maintenance, core overrides, plugin conflicts, composer vulnerabilities |
@@ -97,8 +105,7 @@ magento-audit-toolkit/
     │   ├── SKILL.md
     │   └── references/
     ├── security-scan/                 → /security-scan
-    │   ├── SKILL.md
-    │   └── references/
+    │   └── SKILL.md
     ├── performance-scan/              → /performance-scan
     │   ├── SKILL.md
     │   └── references/
@@ -107,6 +114,10 @@ magento-audit-toolkit/
     ├── extension-review/              → /extension-review
     │   └── SKILL.md
     ├── frontend-review/               → /frontend-review
+    │   └── SKILL.md
+    ├── phpcs-phpstan-audit/           → /phpcs-phpstan-audit
+    │   └── SKILL.md
+    ├── logs-review/                   → /logs-review
     │   └── SKILL.md
     ├── quick-wins/                    → /quick-wins
     │   └── SKILL.md
