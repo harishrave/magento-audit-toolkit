@@ -12,7 +12,7 @@ AI agent skills for running structured code audits on Magento 2 / Adobe Commerce
 | `/security-scan` | [security-scan](skills/security-scan/) | Security-focused — patch level, APSB bulletins, CSP, HSTS, headers, XSS/SQLi patterns |
 | `/performance-scan` | [performance-scan](skills/performance-scan/) | Performance profiling — DOM size, JS/CSS weight, scripts, third-party tags, FPC |
 | `/seo-check` | [seo-check](skills/seo-check/) | SEO health — H1 tags, meta, alt attributes, JSON-LD, sitemap, robots.txt |
-| `/extension-review` | [extension-review](skills/extension-review/) | Extension audit — compatibility, conflicts, core overrides, maintenance status |
+| `/extension-review` | [extension-review](skills/extension-review/) | Extension audit — conflicts, maintenance, **Hyvä Theme/Checkout readiness CSV** inventory |
 | `/frontend-review` | [frontend-review](skills/frontend-review/) | Frontend & UX — theme architecture, WCAG accessibility, responsive, DOM complexity |
 | `/phpcs-phpstan-audit` | [phpcs-phpstan-audit](skills/phpcs-phpstan-audit/) | Static analysis — PHPCS Magento2 + PHPStan summary, patterns, module breakdown |
 | `/logs-review` | [logs-review](skills/logs-review/) | Log audit — exception.log, system.log, debug, payment, cron; recurring error clusters |
@@ -64,6 +64,7 @@ Open a new Agent chat in your project and type any command:
 /performance-scan                        → Performance-only audit
 /seo-check                               → SEO health check
 /extension-review                        → Extension/dependency audit
+/extension-review hyva                   → Hyvä compatibility CSV inventory
 /frontend-review                         → Theme & accessibility review
 /phpcs-phpstan-audit                     → PHPCS Magento2 + PHPStan audit
 /logs-review                             → exception / system / debug log audit
@@ -89,7 +90,7 @@ Open a new Agent chat in your project and type any command:
 | **Logs** | exception.log, system.log, debug.log, payment/cron logs, recurring clusters |
 | **Security** | Patch level vs APSB bulletins, CSP headers, HSTS, version disclosure, XSS, admin ACL |
 | **Performance** | DOM size, HTML weight, JS/CSS payload, script count, third-party overhead, FPC |
-| **Extensions** | Maintenance, core overrides, plugin conflicts, composer vulnerabilities |
+| **Extensions** | Maintenance, core overrides, plugin conflicts, Hyvä Theme/Checkout readiness CSV |
 | **Database** | Declarative schema, indexes, whitelist, data patches, log rotation |
 | **SEO** | H1 structure, meta descriptions, JSON-LD, sitemap quality, robots.txt, image alts |
 | **Frontend** | Theme type (Luma/Hyvä), accessibility (WCAG), viewport, responsive, DOM duplication |
