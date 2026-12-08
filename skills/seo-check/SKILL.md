@@ -147,3 +147,17 @@ Check internal links for unnecessary tracking parameters and soft-404s.
 ```
 
 Also document positives: correct canonicals, Product JSON-LD, HTTPS redirects, sitemap reference.
+
+
+## Google Doc output
+
+After completing this skill, produce a **Google Doc paste-ready** report using:
+
+[05-seo-check.md](../../docs/google-doc-reports/05-seo-check.md)
+
+Write the Google Doc body in **simple words** for non-technical readers.
+Put file paths / commands only under “Where we saw it (for the technical team)”.
+Use issue cards, not dense technical tables.
+Output under: **Google Doc — paste below**.
+Do not invent findings.
+

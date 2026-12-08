@@ -148,3 +148,17 @@ bin/magento indexer:status 2>/dev/null
 ## Additional resources
 
 - Thresholds: [references/performance-thresholds.md](references/performance-thresholds.md)
+
+
+## Google Doc output
+
+After completing this skill, produce a **Google Doc paste-ready** report using:
+
+[04-performance-scan.md](../../docs/google-doc-reports/04-performance-scan.md)
+
+Write the Google Doc body in **simple words** for non-technical readers.
+Put file paths / commands only under “Where we saw it (for the technical team)”.
+Use issue cards, not dense technical tables.
+Output under: **Google Doc — paste below**.
+Do not invent findings.
+

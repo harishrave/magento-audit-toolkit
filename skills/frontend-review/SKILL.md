@@ -144,3 +144,17 @@ Document positives too: skip-to-content, lazy loading, static versioning, consen
 | Luma/Blank child, heavy | Optimize JS/CSS first; evaluate Hyvä if CWV targets remain unmet |
 | Luma/Blank child, light | Optimize in place |
 | Hyvä | Optimize further on modern stack |
+
+
+## Google Doc output
+
+After completing this skill, produce a **Google Doc paste-ready** report using:
+
+[07-frontend-review.md](../../docs/google-doc-reports/07-frontend-review.md)
+
+Write the Google Doc body in **simple words** for non-technical readers.
+Put file paths / commands only under “Where we saw it (for the technical team)”.
+Use issue cards, not dense technical tables.
+Output under: **Google Doc — paste below**.
+Do not invent findings.
+

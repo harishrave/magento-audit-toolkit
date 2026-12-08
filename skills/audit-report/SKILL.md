@@ -114,3 +114,17 @@ See [references/full-template.md](references/full-template.md).
 - [ ] Findings only (no unsolicited implementation)
 - [ ] Positives documented
 - [ ] Suitable for non-technical stakeholders
+
+
+## Google Doc output
+
+After completing this skill, produce a **Google Doc paste-ready** report using:
+
+[01-audit-report.md](../../docs/google-doc-reports/01-audit-report.md)
+
+Write the Google Doc body in **simple words** for non-technical readers.
+Put file paths / commands only under “Where we saw it (for the technical team)”.
+Use issue cards, not dense technical tables.
+Output under: **Google Doc — paste below**.
+Do not invent findings.
+

@@ -247,5 +247,6 @@ After completing this skill, produce a **Google Doc paste-ready** report using
 [02-code-audit.md](../../docs/google-doc-reports/02-code-audit.md).
 
 Use **simple finding cards**, not markdown tables or heavy jargon.
+Write for non-technical readers; keep paths under “Where we saw it”.
 Output under: **Google Doc — paste below**.
 Do not invent findings.
