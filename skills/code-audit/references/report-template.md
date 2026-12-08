@@ -1,141 +1,36 @@
-# Audit Report Template
+# Code Audit Report Template (internal)
 
-Use this template for the final audit output.
+Prefer the Google Doc card format in
+[docs/google-doc-reports/02-code-audit.md](../../../docs/google-doc-reports/02-code-audit.md)
+for client paste. This file is a short internal outline.
 
----
+## Outline
 
-```markdown
-# Magento Project Audit — [Project Name]
+1. Executive summary + health scores (1–10)
+2. Inventory (version, modules, theme, OM/load counts)
+3. Critical / High / Medium finding **cards** (not tables)
+4. Top code refs (`file:line`)
+5. Quick wins
+6. Roadmap: Immediate / Short / Medium
+7. Unable to verify + commands run
 
-**Project:** [URL or project identifier]
-**Audit date:** [YYYY-MM-DD]
-**Auditor:** [Team / person name]
-**Edition:** [Magento Open Source / Adobe Commerce + version]
-**Scope:** [Full audit / Code-only / External / Specific categories]
-**Resources available:** [Code, SSH, DB, admin, staging URL, APM, etc.]
-**Not available:** [What was inaccessible]
+## Finding card
 
----
-
-## Executive summary
-
-[2–3 paragraphs: overall health, dominant risks, and key recommendations]
-
-### Health scores (1–10)
-
-| Dimension | Score | Summary |
-|---|---|---|
-| Overall health | **X** | [One-line justification] |
-| Performance | **X** | |
-| Security | **X** | |
-| Code quality | **X** | |
-| Infrastructure | **X** | |
-| SEO | **X** | |
-| Maintainability | **X** | |
-
-### Finding counts
-
-| Severity | Count |
-|---|---|
-| Critical | X |
-| High | X |
-| Medium | X |
-| Low | X |
-| Info | X |
-
----
-
-## Top critical / high findings
-
-| # | Title | Category | Severity | Priority |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| ... | | | | |
-
-## Top quick wins
-
-| # | Title | Effort | Expected benefit |
-|---|---|---|---|
-| 1 | | S | |
-| 2 | | S | |
-| ... | | | |
-
----
-
-## Detailed findings
-
-### 1. Environment
-
-| # | Title | Severity | Evidence | Risk | Business impact | Recommendation | Effort | Priority |
-|---|---|---|---|---|---|---|---|---|
-| 1.1 | | | | | | | | |
-
-### 2. Code quality
-
-| # | Title | Severity | Evidence | Risk | Business impact | Recommendation | Effort | Priority |
-|---|---|---|---|---|---|---|---|---|
-| 2.1 | | | | | | | | |
-
-### 3. Security
-
-| # | Title | Severity | Evidence | Risk | Business impact | Recommendation | Effort | Priority |
-|---|---|---|---|---|---|---|---|---|
-| 3.1 | | | | | | | | |
-
-### 4. Performance
-
-| # | Title | Severity | Evidence | Risk | Business impact | Recommendation | Effort | Priority |
-|---|---|---|---|---|---|---|---|---|
-| 4.1 | | | | | | | | |
-
-### 5. Extensions & dependencies
-
-| # | Title | Severity | Evidence | Risk | Business impact | Recommendation | Effort | Priority |
-|---|---|---|---|---|---|---|---|---|
-| 5.1 | | | | | | | | |
-
-### 6. Database & schema
-
-| # | Title | Severity | Evidence | Risk | Business impact | Recommendation | Effort | Priority |
-|---|---|---|---|---|---|---|---|---|
-| 6.1 | | | | | | | | |
-
-### 7. Frontend & theme
-
-| # | Title | Severity | Evidence | Risk | Business impact | Recommendation | Effort | Priority |
-|---|---|---|---|---|---|---|---|---|
-| 7.1 | | | | | | | | |
-
----
-
-## Roadmap
-
-### Immediate (this week)
-
-1. [Action item with effort estimate]
-
-### Short-term (2–4 weeks)
-
-1. [Action item with effort estimate]
-
-### Medium-term (1–3 months)
-
-1. [Action item with effort estimate]
-
----
-
-## Appendix
-
-### Unable to verify
-
-| Item | Reason | What would be needed |
-|---|---|---|
-| | | |
-
-### Tools & commands used
-
-| Tool | Command |
-|---|---|
-| | |
 ```
+FINDING
+Title:
+Severity: Critical | High | Medium | Low
+Category: Code quality | Performance | Security | Coding standards | Inventory
+Simple summary:
+Technical detail:
+Evidence: path/file.php:line
+Risk / business impact:
+Recommendation: WHY — | HOW — | Benefit —
+Effort: S | M | L
+Priority: Immediate | Short | Medium
+```
+
+## Scope reminder
+
+`app/code`, `app/design`, related `app/etc` only unless user expands scope.
+Findings only — do not implement fixes.
