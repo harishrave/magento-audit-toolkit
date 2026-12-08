@@ -138,8 +138,8 @@ rg 'alt=""' app/design/ --glob "*.phtml" -n
 
 ### Placeholder content
 ```bash
-rg -i "lorem ipsum\|default welcome\|rewrew\|placeholder\|todo\|fixme" app/design/ --glob "*.phtml" -n
-rg -i "lorem ipsum\|default welcome\|rewrew" app/code/ --glob "*.phtml" -n
+rg -i "lorem ipsum|default welcome|placeholder|todo|fixme|test test" app/design/ --glob "*.phtml" -n
+rg -i "lorem ipsum|default welcome|placeholder|todo|fixme" app/code/ --glob "*.phtml" -n
 ```
 
 ## Verification tips

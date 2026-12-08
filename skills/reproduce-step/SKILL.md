@@ -227,44 +227,26 @@ Batch Reproduce Progress:
 - [ ] Finding 4: ObjectManager usage — Pending
 ```
 
-## Real reproduction examples
+## Reproduction example formats
 
-### Example: version disclosure & headers
-
-**Finding:** "Public `/magento_version` discloses edition"
+**URL / header finding:**
 ```bash
-$ curl -s https://example.com/magento_version
-Magento/2.4 (Community)
-# ✅ Confirmed — returns edition string instead of 404
+curl -s https://SITE/magento_version
+curl -sI https://SITE/ | grep -iE "strict-transport|content-security|x-magento-cache-debug"
 ```
 
-**Finding:** "Missing HSTS header"
-```bash
-$ curl -sI https://example.com/ | grep -i strict-transport
-# (empty) — ✅ Confirmed: no HSTS header present
-```
-
-**Finding:** "~81 images missing alt on homepage"
+**Browser / DOM finding:**
 ```javascript
-// In browser console on homepage:
 document.querySelectorAll('img:not([alt]), img[alt=""]').length
-// → 81 — ✅ Confirmed
+document.querySelectorAll('h1').length
 ```
 
-### Example: viewport & heading structure
-
-**Finding:** "Viewport disables pinch-zoom"
+**Code finding:**
 ```bash
-$ curl -s https://example.com/ | grep -oP 'name="viewport"[^>]*content="[^"]*"'
-# content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"
-# ✅ Confirmed — user-scalable=no blocks pinch-zoom
+rg "ObjectManager::getInstance" app/code/ --glob "*.php" -n -C 2
 ```
 
-**Finding:** "No H1 on homepage"
-```bash
-$ curl -s https://example.com/ | grep -oiP '<h1[^>]*>.*?</h1>' | wc -l
-# 0 — ✅ Confirmed: zero H1 tags
-```
+Document each result as Confirmed / Partial / Not found with the exact evidence.
 
 ## Related skills
 

@@ -1,7 +1,7 @@
 # Performance Thresholds — Magento Reference
 
-Thresholds for Magento storefront performance metrics.
-Based on Adobe frontend-core guidance and real audit measurements.
+Generic thresholds for Magento storefront performance metrics.
+Based on Adobe frontend-core guidance.
 
 ## Page weight
 
@@ -26,7 +26,7 @@ Based on Adobe frontend-core guidance and real audit measurements.
 |---|---|---|---|
 | Total JS (decoded) | < 1 MB | 1–2 MB | > 2 MB |
 | Script count | < 50 | 50–100 | > 100 |
-| Checkout JS on non-checkout | 0 files | 1–3 files | > 3 files |
+| Checkout JS on non-checkout pages | 0 files | 1–3 files | > 3 files |
 | Third-party JS | < 500 KB | 500 KB–1 MB | > 1 MB |
 
 ## CSS
@@ -38,7 +38,7 @@ Based on Adobe frontend-core guidance and real audit measurements.
 | Render-blocking CSS files | 1–2 | 3–4 | > 4 |
 | Critical CSS enabled | Yes | — | No |
 
-## Timing (server + network)
+## Timing
 
 | Metric | Good | Warning | Critical |
 |---|---|---|---|
@@ -57,34 +57,13 @@ Based on Adobe frontend-core guidance and real audit measurements.
 | Lazy loading on below-fold | Yes | Partial | No |
 | Image CDN / optimization | Active | — | None |
 
-## Cache & Infrastructure
+## Cache & infrastructure
 
 | Metric | Good | Warning | Critical |
 |---|---|---|---|
 | FPC status | HIT on repeat visit | — | MISS on repeat |
 | HTTP version | HTTP/2 or HTTP/3 | HTTP/1.1 | — |
-| CDN | Active (Cloudflare/Fastly) | — | None |
-| Static signing | Enabled (version hash) | — | Disabled |
+| CDN | Active | — | None |
+| Static signing | Enabled | — | Disabled |
 | JS minification | Enabled | — | Disabled |
 | Basic JS merge with HTTP/2 | Off | — | On (Adobe says don't) |
-
-## Real measurements
-
-### Sample A (Oct 2026)
-
-| Page | HTML decoded | DOM nodes | Scripts | Load |
-|---|---|---|---|---|
-| Homepage | 1.19 MB | 8,696 | 248 | 3.34 s |
-| PLP | 1.41 MB | — | — | — |
-| PDP | 1.18 MB | — | — | — |
-| Login | 1.13 MB | — | — | — |
-
-### Sample B (Nov 2026)
-
-| Page | HTML decoded | DOM nodes | Scripts | Load |
-|---|---|---|---|---|
-| Homepage | 496 KB | 4,105 | ~170 | 2.25 s |
-| Ceramic PLP | 422 KB | 3,263 | ~141 | 2.71 s |
-| Collections | 2.61 MB | 10,831 | ~170 | 5.44 s |
-| Collection | 818 KB | 5,625 | — | 3.04 s |
-| PDP | 547 KB | 3,928 | ~170 | 3.58 s |

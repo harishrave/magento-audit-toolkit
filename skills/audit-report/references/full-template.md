@@ -5,7 +5,7 @@ Copy this template and fill in findings. Every `[bracket]` is a placeholder.
 ---
 
 ```markdown
-# Magento Sample Audit — [Project Name]
+# Magento Project Audit — [Project Name]
 
 **Project:** [URL]
 **Audit date:** [YYYY-MM-DD]

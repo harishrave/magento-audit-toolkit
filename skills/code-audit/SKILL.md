@@ -208,26 +208,7 @@ Use the report template: [references/report-template.md](references/report-templ
 | **Medium** | Maintainability gaps, missing indexes, best practice violations |
 | **Low** | Cleanup, documentation, cosmetic improvements |
 
-## Real audit benchmarks
-
-Health scores from real audits for comparison:
-
-| Project | Overall | Perf | Security | Code | Infra | SEO | Maintain |
-|---|---|---|---|---|---|---|---|
-| **Sample A** (external) | 5.5 | 4 | 4 | N/A | 6 | 6 | 5 |
-| **Sample B** (external) | 6 | 4 | — | — | 6 | 6.5 | 4 |
-
-**Sample A key findings:** 1 Critical (patch level), 6 High, 9 Medium, 5 Low.
-Dominant issues: unverified patch level, 1.19 MB HTML, 8,696 DOM nodes, weak CSP,
-missing HSTS, 81 images without alt.
-
-**Sample B key findings:** 0 Critical, 4 High, 8 Medium, 4 Low.
-Dominant issues: 3.3 MB JS, 1.16 MB render-blocking CSS, 10,831 DOM nodes on
-collections, pinch-zoom disabled, no H1 on homepage.
-
 ## Related skills
-
-Use these for focused audits:
 
 | Skill | When to use |
 |---|---|

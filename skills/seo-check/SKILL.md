@@ -11,8 +11,7 @@ disable-model-invocation: true
 
 # SEO Check — Magento Storefront
 
-Focused SEO audit based on patterns from real Magento project audits.
-Checks the issues that most commonly hurt organic traffic.
+Focused SEO audit for Magento storefronts.
 
 ## How to run
 
@@ -40,80 +39,48 @@ SEO Check Progress:
 
 ### Step 1: Head tags & meta
 
-For each key page (homepage, PLP, PDP, CMS), check:
+For homepage, PLP, PDP, and key CMS pages:
 
 ```bash
-# Title tag
 curl -s https://SITE/ | grep -oP '<title[^>]*>.*?</title>'
-
-# Meta description
 curl -s https://SITE/ | grep -oP 'name="description"[^>]*content="[^"]*"'
-
-# Meta robots
 curl -s https://SITE/ | grep -oP 'name="robots"[^>]*content="[^"]*"'
-
-# Lang attribute
 curl -s https://SITE/ | grep -oP '<html[^>]*lang="[^"]*"'
-
-# Viewport
 curl -s https://SITE/ | grep -oP 'name="viewport"[^>]*content="[^"]*"'
 ```
 
-**Real example (Sample B):** PDP meta description was template-based:
-"Shop [Product Name] [Size] [Material] at example.com"
-→ Medium finding (wastes SERP snippet opportunity).
+Flag template-only meta descriptions that waste SERP snippet space.
 
 ### Step 2: Heading structure (H1)
 
 ```bash
-# Count H1 tags
 curl -s https://SITE/ | grep -oiP '<h1[^>]*>.*?</h1>' | wc -l
-
-# Show H1 content
 curl -s https://SITE/ | grep -oiP '<h1[^>]*>.*?</h1>'
 ```
 
-**Rules:**
-- Every indexable page should have exactly **one H1**
+- Exactly **one H1** per indexable page
 - H1 should match the page topic
-- Zero H1 or multiple H1 is a finding
-
-**Real example (Sample B):** Homepage and ceramic landing had **no H1** at all.
-Collections page had 2 H1s including an empty one. → Medium finding.
-
-**Real example (Sample A):** Not checked in external audit
-(H1 presence was not explicitly flagged).
+- Zero or multiple H1s is a finding
 
 ### Step 3: Image alt attributes
 
 ```bash
-# Count images without alt (from code)
 rg '<img ' app/design/ --glob "*.phtml" -n | grep -cv 'alt='
 rg 'alt=""' app/design/ --glob "*.phtml" -n | wc -l
-
-# From live page (browser):
-# document.querySelectorAll('img:not([alt]), img[alt=""]').length
-# document.querySelectorAll('img').length
+# Browser: document.querySelectorAll('img:not([alt]), img[alt=""]').length
 ```
-
-**Real examples:**
-- **Sample A (external URL audit):** 81/229 homepage images had empty/missing alt → High
-- **Sample B (external URL audit):** 369/508 collection images had empty alt → Medium
 
 | Page type | Good alt rate | Finding if below |
 |---|---|---|
-| PLP/PDP | > 90% | Medium |
-| Homepage | > 80% | High (high-traffic page) |
-| Collections | > 80% | Medium |
+| PLP / PDP | > 90% | Medium |
+| Homepage | > 80% | High |
+| Listing / collections | > 80% | Medium |
 
 ### Step 4: Structured data (JSON-LD)
 
 ```bash
-# Extract JSON-LD
 curl -s https://SITE/product-page.html | grep -oP '<script type="application/ld\+json">.*?</script>'
 ```
-
-**Check for these schema types:**
 
 | Page | Required schema | Optional |
 |---|---|---|
@@ -122,57 +89,30 @@ curl -s https://SITE/product-page.html | grep -oP '<script type="application/ld\
 | PLP | `BreadcrumbList` | `ItemList` |
 | CMS | — | `Article`, `FAQPage` |
 
-**Real example (Sample B):** PDP had proper `Product` JSON-LD (name, sku, price, availability)
-and `BreadcrumbList`. But `aggregateRating` was missing despite TurnTo reviews being
-configured. → Medium opportunity.
-
-**Real example (Sample A):** PDP had `Product` and `BreadcrumbList` JSON-LD
-with og tags and price. → Info (positive finding).
-
 ### Step 5: Canonical URLs
 
 ```bash
-# Check canonical
 curl -s https://SITE/page | grep -oP 'rel="canonical"[^>]*href="[^"]*"'
-
-# Check faceted URLs
 curl -s "https://SITE/category.html?filter_param=value" | grep -oP 'rel="canonical"[^>]*href="[^"]*"'
-# Canonical should point to clean URL, not filtered version
 ```
 
-**Real example (Sample B):** Faceted URL `?filter_collection=2244` correctly
-pointed canonical at `/all-collections`. → Positive finding.
+Faceted / filtered URLs should canonicalize to the clean URL.
 
 ### Step 6: Sitemap analysis
 
 ```bash
-# Download and analyze sitemap
 curl -s https://SITE/sitemap.xml | head -50
-
-# Count URLs
 curl -s https://SITE/sitemap.xml | grep -c '<loc>'
-
-# Check file size
 curl -sI https://SITE/sitemap.xml | grep -i content-length
-
-# Check for unrealistic priority values
 curl -s https://SITE/sitemap.xml | grep -oP 'priority>[^<]*' | sort | uniq -c | sort -rn
-
-# Check for empty image alts in sitemap
 curl -s https://SITE/sitemap.xml | grep -c 'alt=""'
 ```
-
-**Real example (Sample A):** Single 4.5 MB sitemap with 5,564 URLs.
-4,813 URLs had `priority=1.0`. 4,799 had empty `alt=""` in image entries.
-Non-rewritten catalog URLs included. → Multiple Medium findings.
-
-**Sitemap rules:**
 
 | Check | Good | Bad |
 |---|---|---|
 | File size | < 10 MB, split if larger | Single huge file |
 | Priority values | Varied (0.5–1.0) | All `1.0` |
-| URL format | Clean, rewritten URLs | `/catalog/product/view/id/123` |
+| URL format | Clean rewritten URLs | `/catalog/product/view/id/123` |
 | Image alts | Populated | All empty |
 | changefreq | Realistic | All `daily` |
 
@@ -182,44 +122,23 @@ Non-rewritten catalog URLs included. → Multiple Medium findings.
 curl -s https://SITE/robots.txt
 ```
 
-**Check for:**
-
-| Issue | Example | Impact |
-|---|---|---|
-| Legacy rules | `/*.php$` from Magento 1 era | Blocks valid URLs |
-| Over-blocking | `/*&` blocks all parameterized URLs | Crawl budget waste |
-| Aggressive crawl-delay | `Crawl-delay: 30` | Slows non-Google crawlers |
-| Missing sitemap | No `Sitemap:` line | Slower discovery |
-| Dead module paths | `/amconf/` for removed Amasty | Cleanup needed |
-
-**Real example (Sample A):** Legacy Magento 1 robots.txt with
-prior-agency comment, `Disallow: /*.php$`, `/amconf/` path. → Medium.
-
-**Real example (Sample B):** `Crawl-delay: 30` and `Disallow: /*&` for all
-user agents. → Medium.
+| Issue | Impact |
+|---|---|
+| Legacy Magento 1 rules (e.g. `/*.php$`) | Blocks valid URLs |
+| Over-blocking (`/*&`) | Crawl budget waste |
+| Aggressive `Crawl-delay` | Slows non-Google crawlers |
+| Missing `Sitemap:` line | Slower discovery |
+| Dead module paths | Cleanup needed |
 
 ### Step 8: Crawl & URL issues
 
 ```bash
-# Check for internal links with tracking parameters
 curl -s https://SITE/ | grep -oP 'href="[^"]*\?[^"]*"' | head -20
-
-# Check common 404 patterns
-for path in /electric-kilns.html /test /old-category; do
-    code=$(curl -sI "https://SITE$path" -o /dev/null -w "%{http_code}")
-    echo "$path → $code"
-done
-
-# Check HTTPS redirects
 curl -sI http://SITE/ | grep -i "location"
-
-# Check www vs non-www
 curl -sI https://www.SITE/ | grep -i "location"
-curl -sI https://SITE/ | grep -i "location"
 ```
 
-**Real example (Sample B):** Internal menu links included tracking parameters
-like `?navmts&navdtts&navdtts&navdtts`. → Low finding (creates crawl waste).
+Check internal links for unnecessary tracking parameters and soft-404s.
 
 ### Step 9: Generate findings
 
@@ -227,8 +146,4 @@ like `?navmts&navdtts&navdtts&navdtts`. → Low finding (creates crawl waste).
 | # | Title | Severity | Evidence | Recommendation |
 ```
 
-**What's working (always document positives):**
-- Canonical URLs present and correct
-- JSON-LD Product schema on PDPs
-- HTTPS redirects working
-- robots.txt has sitemap reference
+Also document positives: correct canonicals, Product JSON-LD, HTTPS redirects, sitemap reference.
