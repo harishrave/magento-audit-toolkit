@@ -218,7 +218,7 @@ Score and justify briefly:
 | `/phpcs-phpstan-audit` | Deep PHPCS + PHPStan |
 | `/security-scan` | Headers / patch / broader security |
 | `/performance-scan` | Storefront weight / CWV |
-| `/reproduce-step` | Verify a finding |
+| `/reproduce-step` | Explain/reproduce a log error (not code findings) |
 | `/explain-code-with-file-reference` | Trace a module |
 | `/audit-report` | Full multi-category client report |
 | `/quick-wins` | Effort-S extract |

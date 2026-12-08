@@ -184,7 +184,7 @@ Parent vs child packages: …
 
 | Next | Skill |
 |---|---|
-| Verify a row | `/reproduce-step` |
+| Log error from a module | `/reproduce-step` |
 | Static analysis | `/phpcs-phpstan-audit` |
 | Explain module | `/explain-code-with-file-reference` |
 | Full client report | `/audit-report` |

@@ -66,4 +66,4 @@ Frontend / SEO |  |
 Backend / modules |  | 
 
 Verification
-- After each fix, confirm with /reproduce-step
+- After each fix, re-check original evidence (scan / log / URL)

@@ -17,7 +17,7 @@ AI agent skills for running structured code audits on Magento 2 / Adobe Commerce
 | `/phpcs-phpstan-audit` | [phpcs-phpstan-audit](skills/phpcs-phpstan-audit/) | Static analysis — PHPCS Magento2 + PHPStan summary, patterns, module breakdown |
 | `/logs-review` | [logs-review](skills/logs-review/) | Log audit — exception.log, system.log, debug, payment, cron; recurring error clusters |
 | `/quick-wins` | [quick-wins](skills/quick-wins/) | Low-effort fixes — security hardening, placeholder cleanup, header fixes, accessibility |
-| `/reproduce-step` | [reproduce-step](skills/reproduce-step/) | Verify findings — including PHPCS/PHPStan and log evidence step by step |
+| `/reproduce-step` | [reproduce-step](skills/reproduce-step/) | Explain error logs and provide steps to reproduce the failure |
 | `/explain-code-with-file-reference` | [explain-code-with-file-reference](skills/explain-code-with-file-reference/) | Code walkthrough — trace execution flow with exact file paths and line numbers |
 | `/audit-report` | [audit-report](skills/audit-report/) | Generate report — compile findings into client-ready document with health scores |
 
@@ -92,9 +92,8 @@ Open a new Agent chat in your project and type any command:
 
 ```
 /quick-wins                              → Extract low-effort, high-impact fixes
-/reproduce-step CSP allows unsafe-inline → Verify a specific finding
-/reproduce-step PHPCS errors in Vendor/Module → Reconfirm static analysis finding
-/reproduce-step exception.log checkout fatal → Reconfirm log finding
+/reproduce-step exception.log checkout fatal → Explain log + steps to reproduce
+/logs-review                             → Inventory log clusters first (optional)
 /explain-code-with-file-reference Vendor/Module → Understand how code works
 ```
 

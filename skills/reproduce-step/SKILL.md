@@ -1,333 +1,202 @@
 ---
 name: reproduce-step
 description: >-
-  Reproduce and verify audit findings step by step in a Magento 2 / PHP project.
-  Takes an audit finding (issue title, severity, or description) and walks through
-  locating the evidence, reproducing the problem, confirming it exists, and documenting
-  reproduction steps with file references and screenshots.
-  Use when the user says /reproduce-step, asks to reproduce an issue, verify a finding,
-  confirm a bug, or validate an audit result.
+  Explain Magento 2 / Adobe Commerce error logs and provide clear steps to
+  reproduce the failure. Works from exception.log, system.log, debug.log,
+  payment/cron/custom logs, or a pasted stack trace. Maps the error to code,
+  describes what it means, and writes a reproduction playbook.
+  Use when the user says /reproduce-step, asks to reproduce a log error,
+  explain an exception, or get steps to trigger a Magento log failure.
 disable-model-invocation: true
 ---
 
-# Reproduce Step — Verify Audit Findings
+# Reproduce Step — Log Errors Only
 
-Reproduce and confirm audit findings with evidence. Each reproduction produces
-a **step-by-step proof** that can be shared with the team or client.
+**Scope:** Magento **error logs** only.
+
+Explain what a log error means and give **steps to reproduce** it.  
+Do **not** use this skill for PHPCS/PHPStan, security headers, SEO, or general code-audit findings.
 
 ## How to run
 
 ```
-/reproduce-step <finding title or description>
+/reproduce-step
+/reproduce-step exception.log
+/reproduce-step system.log payment timeout
+/reproduce-step <paste stack trace or error message>
+/reproduce-step var/log/exception.log last payment error
 ```
 
-**Examples:**
+If no log is given, ask for: log file path, pasted error/stack, or recent failure context (checkout, cron, admin, API).
+
+## Workflow
 
 ```
-/reproduce-step ObjectManager direct usage in OrderExport module
-/reproduce-step CSP allows unsafe-inline
-/reproduce-step PHPCS Magento2 errors in app/code/Vendor/Module
-/reproduce-step PHPStan undefined method in Checkout
-/reproduce-step exception.log payment gateway timeout
-/reproduce-step system.log cron indexer failure
+Reproduce Log Progress:
+- [ ] Step 1: Collect log evidence
+- [ ] Step 2: Explain the error
+- [ ] Step 3: Map stack → code
+- [ ] Step 4: Write steps to reproduce
+- [ ] Step 5: Confirm / status
 ```
 
-If no finding is specified, the agent will ask what to reproduce.
+### Step 1: Collect log evidence
 
-## Reproduction workflow
+```bash
+ls -lah var/log/ 2>/dev/null
+ls -lt var/report 2>/dev/null | head -15
 
+# Recent exceptions
+tail -n 200 var/log/exception.log 2>/dev/null
+rg -n -i "exception|error|critical|failed" var/log/exception.log 2>/dev/null | tail -40
+
+# System / payment / cron
+tail -n 200 var/log/system.log 2>/dev/null
+rg -n -i "error|exception|failed" var/log/system.log 2>/dev/null | tail -40
+rg -n -i "error|fail|timeout|decline" var/log/*payment*.log 2>/dev/null | tail -40
+rg -n -i "error|exception|failed" var/log/*cron*.log 2>/dev/null | tail -40
+
+# One fingerprint with context
+rg -n -C 25 "UNIQUE_MESSAGE_OR_EXCEPTION_CLASS" var/log/exception.log 2>/dev/null | tail -120
 ```
-Reproduce Progress:
-- [ ] Step 1: Understand the finding
-- [ ] Step 2: Locate evidence in code
-- [ ] Step 3: Reproduce / confirm the issue
-- [ ] Step 4: Document with proof
-- [ ] Step 5: Assess impact
-```
 
-### Step 1: Understand the finding
+Capture for the chosen error:
+- Log file + approximate time
+- Exception class / message fingerprint
+- Full (or redacted) stack excerpt
+- Count of recent repeats (if available)
 
-Identify from the finding description:
+**Safety:** read-only; redact tokens, passwords, PII, card data in output.
 
-| Field | Question |
+If `var/log` is empty/missing → **"Unable to verify — no log access"** and ask for a pasted stack.
+
+### Step 2: Explain the error
+
+In plain language + technical detail:
+
+| Field | Content |
 |---|---|
-| **What** | What is the issue? (e.g., "ObjectManager used directly") |
-| **Where** | Category / module / file if known |
-| **Why it matters** | Security risk? Performance? Maintainability? |
-| **Expected state** | What should the code look like instead? |
+| What failed | One sentence |
+| Where | Request area: checkout / admin / cron / API / indexer / other |
+| Why (likely) | Root-cause hypothesis from message + stack |
+| Impact | Customer / admin / ops impact |
+| Severity | Critical / High / Medium / Low |
 
-### Step 2: Locate evidence in code
+Do not invent Magento version bugs or vendor CVEs without evidence.
 
-Use targeted searches based on finding type:
+### Step 3: Map stack → code
 
-**Code quality issues:**
 ```bash
-# ObjectManager direct usage
-rg "ObjectManager::getInstance" app/code/ --glob "*.php" -n
+# From stack frames (Vendor\Module\Class or app/code path)
+rg "ClassName" app/code/ -n --glob "*.php" | head -30
+rg "ClassName" vendor/Vendor/Package -n --glob "*.php" 2>/dev/null | head -20
 
-# Hardcoded SQL
-rg "->query\(" app/code/ --glob "*.php" -n
-rg "->rawQuery\(" app/code/ --glob "*.php" -n
-
-# Missing DI (direct instantiation)
-rg "new \\\\" app/code/ --glob "*.php" -n | grep -v "Exception\|stdClass\|DateTime"
-
-# Deprecated patterns
-rg "Zend_" app/code/ --glob "*.php" -n
+# Open cited file:line from stack when path exists
 ```
 
-**Security issues:**
+Confirm files exist before citing. Prefer `app/code` then third-party `vendor/`.
+
+If only Magento core frames → say so; still provide reproduce steps from the request path in the log.
+
+### Step 4: Steps to reproduce (required)
+
+Write a **numbered playbook** someone else can follow:
+
+```
+Steps to reproduce
+Preconditions:
+- Deploy mode / env (if known)
+- User role (guest / customer / admin)
+- Sample SKU / order / cron job name (if in log)
+- Feature flag / config path (if known)
+
+Steps:
+1. …
+2. …
+3. …
+4. Observe error / same exception in var/log/…
+
+Expected: …
+Actual: … (matches log fingerprint …)
+
+Where to look after reproducing:
+- var/log/exception.log (or named log)
+- var/report/<id> if referenced
+- file:line from stack
+```
+
+Make steps concrete (URLs, admin paths, CLI cron commands). If the log does not include enough context to reproduce reliably, say what is missing and give the **best-effort** steps + how to capture a better stack next time.
+
+Optional CLI reproduce helpers (when appropriate):
+
 ```bash
-# XSS — unescaped output in templates
-rg "echo \\\$" app/code/ --glob "*.phtml" -n
-rg "getRawValue\|getUnescaped" app/code/ --glob "*.phtml" -n
+# Example: re-run a cron group that appears in the log
+bin/magento cron:run --group=INDEX_OR_GROUP 2>/dev/null
 
-# Admin without ACL
-rg "_isAllowed" app/code/ --glob "*.php" -n -l
-# Compare against admin controller list
-
-# Sensitive data in logs
-rg "->debug\(|->info\(" app/code/ --glob "*.php" -n | head -20
-
-# Version disclosure
-curl -sI https://SITE_URL/magento_version 2>/dev/null
+# Example: hit a known route after setup
+curl -sI "https://SITE/path-from-log"
 ```
 
-**Performance issues:**
-```bash
-# Collection in loops
-rg "getCollection\(\)|->load\(\)" app/code/ --glob "*.php" -n -C 3
+### Step 5: Status
 
-# Around plugins
-rg "<type name=" app/code/ --glob "di.xml" -n
-rg "around" app/code/ --glob "di.xml" -n -i
+| Status | Meaning |
+|---|---|
+| Confirmed | Error still present / steps reproduce the same fingerprint |
+| Partial | Explained + mapped; reproduce steps incomplete or env blocked |
+| Not reproducible | Cannot trigger; log rotated or insufficient context |
+| Stale | Fingerprint not in current logs |
 
-# Missing indexes
-rg "<index " app/code/ --glob "db_schema.xml" -n
-```
-
-**Configuration issues:**
-```bash
-# Check deploy mode
-bin/magento deploy:mode:show 2>/dev/null
-
-# Check env.php for sensitive config
-cat app/etc/env.php | grep -E "key|password|host" 2>/dev/null
-
-# Check indexer status
-bin/magento indexer:status 2>/dev/null
-```
-
-**Frontend issues:**
-```bash
-# Check response headers
-curl -sI https://SITE_URL/ | grep -iE "strict-transport|content-security|x-frame|x-content-type"
-
-# DOM size (from source)
-curl -s https://SITE_URL/ | wc -c
-
-# Missing alt attributes
-rg 'alt=""' app/design/ --glob "*.phtml" -n
-rg '<img ' app/design/ --glob "*.phtml" -n | grep -v 'alt='
-```
-
-**PHPCS / PHPStan findings:**
-```bash
-# Re-run PHPCS on the cited file or module
-vendor/bin/phpcs --standard=Magento2 path/to/File.php
-vendor/bin/phpcs --standard=Magento2 --report=summary app/code/Vendor/Module
-
-# Re-run PHPStan on the cited path
-vendor/bin/phpstan analyse path/to/File.php --level=5
-vendor/bin/phpstan analyse app/code/Vendor/Module -c phpstan.neon 2>/dev/null
-
-# Confirm sniff / error still present
-vendor/bin/phpcs --standard=Magento2 path/to/File.php | rg "SniffName|line "
-```
-
-**Log findings (exception / system / payment / cron):**
-```bash
-# Confirm the message still appears
-rg -n "EXCEPTION_MESSAGE_OR_CLASS" var/log/exception.log | tail -20
-rg -n "ERROR_FINGERPRINT" var/log/system.log | tail -20
-
-# Show surrounding context for one occurrence
-rg -n -C 15 "EXCEPTION_MESSAGE_OR_CLASS" var/log/exception.log | tail -80
-
-# Map stack frame to code
-rg "ClassName" app/code/ -n --glob "*.php" | head -20
-
-# Related Magento report dump (if report ID mentioned)
-ls -lt var/report 2>/dev/null | head -10
-```
-
-### Step 3: Reproduce / confirm the issue
-
-**For code issues:**
-1. Open the file at the exact line
-2. Read surrounding context (5–10 lines before/after)
-3. Confirm the pattern matches the finding
-4. Check if it's actually used (not dead code)
-
-**For PHPCS / PHPStan findings:**
-1. Re-run the tool on the exact file/module from the finding
-2. Confirm the sniff code or PHPStan error is still reported
-3. Open the cited file:line and verify the rule matches the code
-4. Note if auto-fixable (`phpcbf`) vs requires manual change
-
-**For log findings:**
-1. Confirm the fingerprint still exists in the log (or note it rotated away)
-2. Capture timestamp + count of recent occurrences
-3. Map stack frames to `app/code` / module files that exist
-4. Identify likely trigger path (checkout, cron, admin, API)
-5. Do not paste secrets / PII into the reproduction write-up
-
-**For runtime issues:**
-1. Check if the site/feature is accessible
-2. Use browser tools or curl to verify
-3. Take a screenshot or capture output
-4. Compare against expected behavior
-
-**For configuration issues:**
-1. Run the relevant CLI command
-2. Compare output against expected values
-3. Document the gap
-
-### Step 4: Document with proof
-
-**Required output format for each reproduced finding:**
-
-```markdown
-## Reproduced: [Finding Title]
-
-**Severity:** Critical | High | Medium | Low
-**Status:** ✅ Confirmed | ❌ Not reproducible | ⚠️ Partially confirmed
-
-### Evidence
-
-**File:** `app/code/Vendor/Module/Model/Example.php`
-**Line:** 142
-
-```php
-// The problematic code
-$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-$product = $objectManager->create(\Magento\Catalog\Model\Product::class);
-```
-
-### Steps to reproduce
-
-1. Open `app/code/Vendor/Module/Model/Example.php`
-2. Go to line 142
-3. See direct ObjectManager usage instead of constructor injection
-4. This method is called from `ExampleController.php:58`
-
-### Impact
-
-- Breaks testability — cannot mock in unit tests
-- Violates Magento coding standard (PHPCS will flag)
-- Makes dependency chain invisible
-
-### Fix recommendation
-
-Replace with constructor injection:
-
-```php
-public function __construct(
-    \Magento\Catalog\Api\ProductRepositoryInterface $productRepository
-) {
-    $this->productRepository = $productRepository;
-}
-```
-
-**Effort:** S (< 1 hour per occurrence)
-```
-
-### Step 5: Assess impact
-
-After reproduction, classify the confirmed finding:
-
-| Status | Meaning | Action |
-|---|---|---|
-| ✅ Confirmed | Issue exists as described | Include in report with full evidence |
-| ⚠️ Partial | Issue exists but different severity/scope | Update finding with actual evidence |
-| ❌ Not found | Cannot reproduce | Mark as "Unable to verify" with what was checked |
-| 🔄 Changed | Code was already fixed | Mark as resolved with evidence |
-
-## Batch reproduction
-
-To reproduce multiple findings at once:
+## Output format
 
 ```
-/reproduce-step all critical findings
-/reproduce-step security findings from last audit
+LOG REPRODUCE
+Title: [short error title]
+Log source: var/log/exception.log (or …)
+Fingerprint: [ExceptionClass / message]
+Severity: Critical | High | Medium | Low
+Status: Confirmed | Partial | Not reproducible | Stale
+
+Explanation (simple):
+[…]
+
+Explanation (technical):
+[…]
+
+Evidence:
+- Timestamp / count: …
+- Stack excerpt (redacted): …
+- Code map: app/code/.../File.php:123
+
+Impact:
+[…]
+
+Steps to reproduce:
+Preconditions: …
+1. …
+2. …
+3. …
+Expected: …
+Actual: …
+
+Next checks:
+- …
 ```
 
-The agent will process findings one by one, tracking progress:
+## Out of scope
 
-```
-Batch Reproduce Progress:
-- [x] Finding 1: CSP unsafe-inline — ✅ Confirmed
-- [x] Finding 2: Version disclosure — ✅ Confirmed
-- [ ] Finding 3: Missing HSTS — ⏳ In progress
-- [ ] Finding 4: ObjectManager usage — Pending
-```
+Redirect elsewhere:
 
-## Reproduction example formats
-
-**URL / header finding:**
-```bash
-curl -s https://SITE/magento_version
-curl -sI https://SITE/ | grep -iE "strict-transport|content-security|x-magento-cache-debug"
-```
-
-**Browser / DOM finding:**
-```javascript
-document.querySelectorAll('img:not([alt]), img[alt=""]').length
-document.querySelectorAll('h1').length
-```
-
-**Code finding:**
-```bash
-rg "ObjectManager::getInstance" app/code/ --glob "*.php" -n -C 2
-```
-
-**PHPCS finding:**
-```bash
-vendor/bin/phpcs --standard=Magento2 app/code/Vendor/Module/Model/Example.php
-# Confirm sniff + line, then open the file at that line
-```
-
-**PHPStan finding:**
-```bash
-vendor/bin/phpstan analyse app/code/Vendor/Module/Model/Example.php --level=5
-# Confirm error text, then open the cited file:line
-```
-
-**Log finding:**
-```bash
-rg -n -C 20 "UniqueExceptionMessage" var/log/exception.log | tail -100
-rg "Vendor\\\\Module\\\\Model\\\\Example" app/code/ -n
-```
-
-Document each result as Confirmed / Partial / Not found with the exact evidence.
+| Request | Use instead |
+|---|---|
+| Broad log inventory / clusters | `/logs-review` |
+| PHPCS / PHPStan | `/phpcs-phpstan-audit` |
+| General code audit finding | `/code-audit` |
+| Explain a module without a log | `/explain-code-with-file-reference` |
 
 ## Related skills
 
-| After reproducing | Use |
+| Skill | Role |
 |---|---|
-| Need to fix the issue | `/code-audit` for context, then implement |
-| Static analysis source finding | `/phpcs-phpstan-audit` |
-| Log source finding | `/logs-review` |
-| Need to understand the code | `/explain-code-with-file-reference` |
-| Ready to compile report | `/audit-report` |
-| Want quick wins only | `/quick-wins` |
-
-## Tips
-
-- Always check if the code is actually **executed** (not dead code)
-- For frontend issues, test both cached and uncached pages
-- For security headers, test the actual production URL, not local
-- For PHPCS/PHPStan, re-run the tool — do not trust a stale report alone
-- For logs, prefer recent occurrences; note if the file was rotated
-- When a finding says "Unable to verify", try alternative evidence sources
-- Save reproduction evidence (CLI output, redacted log excerpts) for the report
+| `/logs-review` | Audit many logs → then `/reproduce-step` for one error |
+| `/explain-code-with-file-reference` | Deeper walkthrough of mapped class |
+| `/phpcs-phpstan-audit` | Static analysis (not logs) |
