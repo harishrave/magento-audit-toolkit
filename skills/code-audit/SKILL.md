@@ -228,3 +228,15 @@ Use the report template: [references/report-template.md](references/report-templ
 
 - Full audit checklist: [references/audit-checklist.md](references/audit-checklist.md)
 - Report template: [references/report-template.md](references/report-template.md)
+
+
+## Google Doc output
+
+After completing this skill, also produce a **Google Doc paste-ready** report using:
+
+[02-code-audit.md](../../docs/google-doc-reports/02-code-audit.md)
+
+Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
+Output the filled body in chat under a heading: **Google Doc — paste below**.
+Do not invent findings.
+

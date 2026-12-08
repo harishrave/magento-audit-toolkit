@@ -175,3 +175,15 @@ Group by:
 | Explain the file | `/explain-code-with-file-reference` |
 | Include in full report | `/audit-report` |
 | Broader code review | `/code-audit` |
+
+
+## Google Doc output
+
+After completing this skill, also produce a **Google Doc paste-ready** report using:
+
+[08-phpcs-phpstan-audit.md](../../docs/google-doc-reports/08-phpcs-phpstan-audit.md)
+
+Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
+Output the filled body in chat under a heading: **Google Doc — paste below**.
+Do not invent findings.
+

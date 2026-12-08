@@ -114,3 +114,15 @@ See [references/full-template.md](references/full-template.md).
 - [ ] Findings only (no unsolicited implementation)
 - [ ] Positives documented
 - [ ] Suitable for non-technical stakeholders
+
+
+## Google Doc output
+
+After completing this skill, also produce a **Google Doc paste-ready** report using:
+
+[01-audit-report.md](../../docs/google-doc-reports/01-audit-report.md)
+
+Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
+Output the filled body in chat under a heading: **Google Doc — paste below**.
+Do not invent findings.
+

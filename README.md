@@ -21,6 +21,27 @@ AI agent skills for running structured code audits on Magento 2 / Adobe Commerce
 | `/explain-code-with-file-reference` | [explain-code-with-file-reference](skills/explain-code-with-file-reference/) | Code walkthrough — trace execution flow with exact file paths and line numbers |
 | `/audit-report` | [audit-report](skills/audit-report/) | Generate report — compile findings into client-ready document with health scores |
 
+## Google Doc reports
+
+Each skill has a **copy-paste Google Doc template** in [`docs/google-doc-reports/`](docs/google-doc-reports/README.md).
+
+After an audit, the agent fills the matching template and outputs **Google Doc — paste below** so you can paste straight into Google Docs.
+
+| Skill | Template |
+|---|---|
+| `/audit-report` | [01-audit-report.md](docs/google-doc-reports/01-audit-report.md) |
+| `/code-audit` | [02-code-audit.md](docs/google-doc-reports/02-code-audit.md) |
+| `/security-scan` | [03-security-scan.md](docs/google-doc-reports/03-security-scan.md) |
+| `/performance-scan` | [04-performance-scan.md](docs/google-doc-reports/04-performance-scan.md) |
+| `/seo-check` | [05-seo-check.md](docs/google-doc-reports/05-seo-check.md) |
+| `/extension-review` | [06-extension-review.md](docs/google-doc-reports/06-extension-review.md) |
+| `/frontend-review` | [07-frontend-review.md](docs/google-doc-reports/07-frontend-review.md) |
+| `/phpcs-phpstan-audit` | [08-phpcs-phpstan-audit.md](docs/google-doc-reports/08-phpcs-phpstan-audit.md) |
+| `/logs-review` | [09-logs-review.md](docs/google-doc-reports/09-logs-review.md) |
+| `/quick-wins` | [10-quick-wins.md](docs/google-doc-reports/10-quick-wins.md) |
+| `/reproduce-step` | [11-reproduce-step.md](docs/google-doc-reports/11-reproduce-step.md) |
+| `/explain-code-with-file-reference` | [12-explain-code.md](docs/google-doc-reports/12-explain-code.md) |
+
 ## Quick install
 
 From your **Magento project root**:

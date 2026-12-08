@@ -197,3 +197,15 @@ Prefer confirming the file exists before citing it. Use `/reproduce-step` for de
 | Explain the failing class | `/explain-code-with-file-reference` |
 | Static analysis of the same module | `/phpcs-phpstan-audit` |
 | Include in client report | `/audit-report` |
+
+
+## Google Doc output
+
+After completing this skill, also produce a **Google Doc paste-ready** report using:
+
+[09-logs-review.md](../../docs/google-doc-reports/09-logs-review.md)
+
+Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
+Output the filled body in chat under a heading: **Google Doc — paste below**.
+Do not invent findings.
+

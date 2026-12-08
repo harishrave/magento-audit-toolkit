@@ -147,3 +147,15 @@ Check internal links for unnecessary tracking parameters and soft-404s.
 ```
 
 Also document positives: correct canonicals, Product JSON-LD, HTTPS redirects, sitemap reference.
+
+
+## Google Doc output
+
+After completing this skill, also produce a **Google Doc paste-ready** report using:
+
+[05-seo-check.md](../../docs/google-doc-reports/05-seo-check.md)
+
+Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
+Output the filled body in chat under a heading: **Google Doc — paste below**.
+Do not invent findings.
+

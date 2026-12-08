@@ -108,3 +108,15 @@ A quick win is:
 - Include the specific command or file to change
 - Group by category for assignment
 - Verify with `/reproduce-step` after shipping
+
+
+## Google Doc output
+
+After completing this skill, also produce a **Google Doc paste-ready** report using:
+
+[10-quick-wins.md](../../docs/google-doc-reports/10-quick-wins.md)
+
+Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
+Output the filled body in chat under a heading: **Google Doc — paste below**.
+Do not invent findings.
+
