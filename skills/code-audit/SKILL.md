@@ -31,7 +31,7 @@ related `app/etc`). **Findings only — do not implement fixes.**
 | No evidence | Say **"Unable to verify"** |
 | Never invent | Skip unavailable checks; note in appendix |
 | Findings only | Do not implement fixes unless explicitly asked |
-| Google Doc delivery | Finding **cards** (not markdown tables) — see Doc template |
+| Google Doc delivery | Simple finding **cards** in plain language — see Doc template |
 
 ## Scope (mandatory)
 
@@ -150,28 +150,26 @@ If PHPCS missing → **"Unable to verify — PHPCS not installed"**. For full st
 2. **Critical / High / Medium** findings (simple + technical where needed)
 3. **Code refs** (`file:line`) for top issues
 4. **Quick wins** + **roadmap** (Immediate / Short / Medium)
-5. **Google Docs–friendly finding cards** (not markdown tables)
+5. **Google Docs–friendly finding cards** in **simple words** (not markdown tables, not jargon-heavy)
 
-## Finding card format (required)
+## Finding card format (required for Google Doc)
 
-Use cards — **do not use markdown tables** for findings in the Google Doc body:
+Use plain-language cards. Keep technical paths on one line only.
 
 ```
-FINDING
-Title: [short specific title]
-Severity: Critical | High | Medium | Low
-Category: Code quality | Performance | Security | Coding standards | Inventory
-Simple summary: [1–2 sentences for stakeholders]
-Technical detail: [what is wrong and why it matters]
-Evidence: app/code/Vendor/Module/File.php:123
-          [optional CLI snippet]
-Risk / business impact: [plain language]
-Recommendation: WHY — … | HOW — … | Benefit — …
-Effort: S | M | L
-Priority: Immediate | Short | Medium
+ISSUE
+Name: [short plain title]
+Priority: Must fix now | High | Medium | Low
+Area: Code quality | Speed | Security | Standards
+In simple words: [1–2 sentences anyone can understand]
+What could go wrong for the business: [sales / trust / risk / downtime]
+What we recommend: [clear next step]
+Effort: Small | Medium | Large
+Where we saw it (for the technical team): app/code/.../File.php:123
 ```
 
-Duplicate one card per finding. Separate Critical, then High, then Medium.
+Duplicate one card per finding. Order: Must fix now → High → Medium.  
+Chat may keep slightly more technical notes; the **Google Doc paste** must stay simple.
 
 ## Inventory block (in report)
 
@@ -248,5 +246,6 @@ In each Critical/High finding card, when helpful, add:
 After completing this skill, produce a **Google Doc paste-ready** report using
 [02-code-audit.md](../../docs/google-doc-reports/02-code-audit.md).
 
-Use **finding cards**, not markdown tables. Output under: **Google Doc — paste below**.
+Use **simple finding cards**, not markdown tables or heavy jargon.
+Output under: **Google Doc — paste below**.
 Do not invent findings.

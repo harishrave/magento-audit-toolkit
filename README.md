@@ -25,7 +25,7 @@ AI agent skills for running structured code audits on Magento 2 / Adobe Commerce
 
 Copy-paste Google Doc templates live in [`docs/google-doc-reports/`](docs/google-doc-reports/README.md).
 
-After a supported audit, the agent fills the template and outputs **Google Doc — paste below**.
+After a supported audit, the agent fills the template in **simple, non-technical language** and outputs **Google Doc — paste below**.
 
 | Skill | Template |
 |---|---|

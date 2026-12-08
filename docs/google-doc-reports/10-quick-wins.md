@@ -4,66 +4,52 @@
 
 ---
 
-Quick Wins — [Project Name]
+Quick wins plan — [Project Name]
 
-Project: [path / URL]
-Audit date: [YYYY-MM-DD]
-Auditor: RaveDigital
-Source audits: [list skills used]
-Total quick wins: [N]
-Estimated total effort: [X hours]
+Date: [YYYY-MM-DD]
+Prepared by: RaveDigital
+Based on: [which reviews]
 
-Executive summary
 
-[Short paragraph: what to ship this week]
+Summary
 
-Priority list
+[Short paragraph: the small fixes that give the best result soon]
 
-Priority | Fix | Category | Effort | Impact
---- | --- | --- | --- | ---
-1 |  | Security |  | 
-2 |  | Performance |  | 
-3 |  | SEO |  | 
-4 |  | UX |  | 
-5 |  | Cleanup |  | 
 
-Security quick wins
+Priority list (simple)
 
-# | Fix | Action | Impact | Effort
---- | --- | --- | --- | ---
-1 |  |  |  | 
+1. [Fix] — Area: Security / Speed / Search / Experience / Cleanup — Time: […] — Benefit: […]
+2. […]
+3. […]
+4. […]
+5. […]
 
-Performance quick wins
 
-# | Fix | Action | Impact | Effort
---- | --- | --- | --- | ---
-1 |  |  |  | 
+By area
 
-SEO quick wins
+Security
+- […]
 
-# | Fix | Action | Impact | Effort
---- | --- | --- | --- | ---
-1 |  |  |  | 
+Speed
+- […]
 
-UX / content quick wins
+Search visibility
+- […]
 
-# | Fix | Action | Impact | Effort
---- | --- | --- | --- | ---
-1 |  |  |  | 
+Customer experience
+- […]
 
-Cleanup quick wins
+Cleanup
+- […]
 
-# | Fix | Action | Impact | Effort
---- | --- | --- | --- | ---
-1 |  |  |  | 
 
-Suggested ownership
+Suggested owners (optional)
 
-Category | Owner role | Notes
---- | --- | ---
-Security / infra |  | 
-Frontend / SEO |  | 
-Backend / modules |  | 
+Security / hosting: […]
+Storefront / content: […]
+Development: […]
 
-Verification
-- After each fix, re-check original evidence (scan / log / URL)
+
+After each fix
+- Recheck the original problem
+- Note date completed

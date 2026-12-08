@@ -4,92 +4,50 @@
 
 ---
 
-Frontend Review Report — [Project Name]
+Storefront experience review — [Project Name]
 
-Project: [URL or path]
-Audit date: [YYYY-MM-DD]
-Auditor: RaveDigital
-Scope: [theme / accessibility / full frontend]
-Theme observed: [Blank/Luma child / Hyvä / other]
+Store / website: [URL]
+Date: [YYYY-MM-DD]
+Prepared by: RaveDigital
+Theme type (simple): [classic Magento theme / modern lightweight theme / other]
 
-Executive summary
 
-[1–2 paragraphs]
+Summary for leadership
 
-Finding counts
+[1–2 short paragraphs: how the storefront feels, accessibility or UX risks, what to improve]
 
-Severity | Count
---- | ---
-High | 
-Medium | 
-Low | 
 
-Theme architecture
+Checklist (plain words)
 
-Check | Result | Evidence
---- | --- | ---
-Theme path |  | 
-Stack (RequireJS / Alpine) |  | 
-Parent theme |  | 
+Theme / design approach: […]
+Pages feel overloaded: […]
+Works well on phones: […]
+Customers can zoom text (accessibility): […]
+Images have useful labels: […]
+Leftover test or placeholder content: […]
 
-DOM & markup
 
-Page | DOM nodes | HTML size | Notes
---- | --- | --- | ---
-Homepage |  |  | 
-PLP |  |  | 
-PDP |  |  | 
+——— ISSUE CARDS ———
 
-Accessibility (WCAG)
+ISSUE
+Name: […]
+Priority: High / Medium / Low
+In simple words: […]
+What this means for shoppers: […]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): […]
 
-# | Issue | WCAG | Severity | Evidence | Recommendation
---- | --- | --- | --- | --- | ---
-1 |  |  |  |  | 
 
-Responsive & viewport
+Theme direction (simple recommendation)
 
-Check | Result | Evidence
---- | --- | ---
-Viewport meta |  | 
-Pinch-zoom allowed |  | 
-styles-m / styles-l split |  | 
+Current approach: […]
+Suggested direction: […]
 
-JavaScript stack
 
-Check | Result | Evidence
---- | --- | ---
-Checkout JS on homepage |  | 
-Minification |  | 
-Global RequireJS deps |  | 
+What is already working well
+- […]
 
-Templates & layout
 
-Check | Result
---- | ---
-Theme .phtml count | 
-Core Magento overrides | 
-Knockout data-bind usage | 
-
-UX / content QA
-
-# | Title | Severity | Evidence | Recommendation
---- | --- | --- | --- | ---
-1 |  |  |  | 
-
-All findings
-
-# | Title | Severity | Evidence | Recommendation | Effort
---- | --- | --- | --- | --- | ---
-1 |  |  |  |  | 
-
-Theme strategy recommendation
-
-Current | Recommendation
---- | ---
- | 
-
-Positives
-- 
-
-Unable to verify
-- 
+Could not verify
+- […]

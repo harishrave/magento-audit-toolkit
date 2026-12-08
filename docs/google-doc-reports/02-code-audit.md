@@ -2,136 +2,110 @@
 
 **Paste into Google Doc** — copy from the title line below to the end.
 
-Use **finding cards** (not markdown tables). Duplicate a FINDING block per issue.
+Keep the main text simple. Put file paths only under “Where we saw it”.
 
 ---
 
-Code Audit Report — [Project Name]
+Code health report — [Project Name]
 
-Project: [path or URL]
-Audit date: [YYYY-MM-DD]
-Auditor: RaveDigital
-Scope: app/ (app/code, app/design, related app/etc)
-Findings only: Yes — no fixes implemented
-Resources: [code / CLI]
-Not available: [list]
-
-Executive summary
-
-[2–3 paragraphs: overall health, dominant code risks, top recommendations]
+Project: [name or path]
+Date: [YYYY-MM-DD]
+Prepared by: RaveDigital
+What we reviewed: Custom store code and design files (app folder)
+Fixes applied in this review: No — findings only
+What we could not check: […]
 
 
-Health scores (1–10)
+Summary for leadership
 
-Overall: [X] — [one-line justification]
+[2–3 short paragraphs: overall code health, main risks, what to fix first]
+
+
+Health score (1–10)
+
+Overall: [X] — [plain sentence]
 Code quality: [X] — […]
-Performance: [X] — […]
-Security: [X] — […]
-Maintainability: [X] — […]
+Speed-related code: [X] — […]
+Security-related code: [X] — […]
+Ease of maintenance: [X] — […]
 
 
-Finding counts
+How many issues we found
 
-Critical: [N]
+Must fix now: [N]
 High: [N]
 Medium: [N]
 Low: [N]
 
 
-INVENTORY
+Store snapshot (plain words)
 
-Magento version: […]
-Deploy mode: […]
-app/code modules (enabled / present): […]
-Theme(s): […]
-ObjectManager::getInstance hits (app/code): [N]
-->load( hits (app/code): [N]
-PHPCS Magento2 summary: […] or Unable to verify
+Magento / Adobe Commerce version: […]
+Store run mode: […]
+Custom modules found: […]
+Store theme: […]
+Extra notes: […]
 
 
-——— CRITICAL FINDINGS ———
+——— MUST FIX NOW ———
+
+ISSUE
+Name: […]
+Priority: Must fix now
+Area: Code quality / Speed / Security / Standards
+In simple words: […]
+What could go wrong for the business: […]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): […]
 
 
-FINDING
-Title: [short specific title]
-Severity: Critical
-Category: [Code quality | Performance | Security | Coding standards | Inventory]
-Simple summary: [1–2 sentences for stakeholders]
-Technical detail: [what is wrong and why it matters]
-Evidence: [app/code/.../File.php:123]
-[optional CLI line]
-Risk / business impact: […]
-Recommendation: WHY — […] | HOW — […] | Benefit — […]
-Effort: S | M | L
-Priority: Immediate
+——— HIGH PRIORITY ———
+
+ISSUE
+Name: […]
+Priority: High
+Area: […]
+In simple words: […]
+What could go wrong for the business: […]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): […]
 
 
-——— HIGH FINDINGS ———
+——— MEDIUM PRIORITY ———
+
+ISSUE
+Name: […]
+Priority: Medium
+Area: […]
+In simple words: […]
+What could go wrong for the business: […]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): […]
 
 
-FINDING
-Title: […]
-Severity: High
-Category: […]
-Simple summary: […]
-Technical detail: […]
-Evidence: [file:line]
-Risk / business impact: […]
-Recommendation: WHY — […] | HOW — […] | Benefit — […]
-Effort: S | M | L
-Priority: Immediate | Short
+Quick wins
 
-
-——— MEDIUM FINDINGS ———
-
-
-FINDING
-Title: […]
-Severity: Medium
-Category: […]
-Simple summary: […]
-Technical detail: […]
-Evidence: [file:line]
-Risk / business impact: […]
-Recommendation: WHY — […] | HOW — […] | Benefit — […]
-Effort: S | M | L
-Priority: Short | Medium
-
-
-——— TOP CODE REFS ———
-
-1. [app/code/.../File.php:123] — [issue in one line]
-2. [app/code/.../File.php:45] — […]
-3. […]
-
-
-——— QUICK WINS ———
-
-1. [Fix] — Effort S — [benefit]
+1. […] — Small effort — Benefit: […]
 2. […]
 3. […]
 
 
-——— ROADMAP ———
+Plan
 
-Immediate (0–2 weeks)
+Do first (0–2 weeks)
 - […]
 
-Short (1–2 months)
+Do next (1–2 months)
 - […]
 
-Medium (3–6 months)
-- […]
-
-
-——— UNABLE TO VERIFY ———
-
+Do later (3–6 months)
 - […]
 
 
-——— COMMANDS RUN ———
-
+Could not verify
 - […]
 
-
-Recommendations only. Production changes require staging validation and change management.
+This document is guidance only. Test changes on staging before going live.

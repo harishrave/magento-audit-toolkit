@@ -4,89 +4,57 @@
 
 ---
 
-Performance Scan Report — [Project Name]
+Store speed review — [Project Name]
 
-Project: [URL or path]
-Audit date: [YYYY-MM-DD]
-Auditor: RaveDigital
-Scope: [homepage / all key pages / backend also]
-Sample notes: [colo / cached vs uncached / lab only]
+Store / website: [URL]
+Date: [YYYY-MM-DD]
+Prepared by: RaveDigital
+Pages we checked: [Home, category, product, …]
+Notes: [e.g. one sample visit / cached pages]
 
-Executive summary
 
-[1–2 paragraphs]
+Summary for leadership
 
-Page metrics summary
+[1–2 short paragraphs: how fast the store feels, what slows it down, what to improve first]
 
-Metric | Homepage | PLP | PDP | Other
---- | --- | --- | --- | ---
-HTML decoded |  |  |  | 
-DOM nodes |  |  |  | 
-Scripts |  |  |  | 
-CSS weight |  |  |  | 
-Load time |  |  |  | 
-TTFB |  |  |  | 
 
-Threshold reference
+Page snapshot (simple)
 
-Metric | Good | Warning | Critical
---- | --- | --- | ---
-HTML decoded | < 200 KB | 200–500 KB | > 500 KB
-DOM nodes | < 1,500 | 1,500–5,000 | > 5,000
-Scripts | < 50 | 50–100 | > 100
+Page | Feels heavy? | Notes
+Home | Yes / No / Mixed | […]
+Category |  | 
+Product |  | 
 
-JavaScript
 
-Finding | Evidence | Severity | Recommendation | Effort
---- | --- | --- | --- | ---
- |  |  |  | 
+Speed checklist (plain words)
 
-CSS
+Page weight / too much content loaded: [OK / Needs work]
+Too many scripts: […]
+Stylesheets slowing first view: […]
+Images missing size or labels: […]
+Extra third-party tools (analytics, chat, ads): […]
+Caching / CDN helping: […]
 
-Finding | Evidence | Severity | Recommendation | Effort
---- | --- | --- | --- | ---
- |  |  |  | 
 
-Images
+——— ISSUE CARDS ———
 
-Check | Result | Evidence
---- | --- | ---
-Missing width/height |  | 
-Missing alt |  | 
-Lazy loading |  | 
-CDN / optimization |  | 
+ISSUE
+Name: […]
+Priority: Must fix now / High / Medium / Low
+In simple words: […]
+What this means for shoppers: [slower browsing, higher bounce, lower conversion]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): […]
 
-Third-party scripts
 
-Category | Scripts observed | Action
---- | --- | ---
-Analytics |  | 
-Consent |  | 
-Payments |  | 
-Ads / social |  | 
+Quick wins for speed
+1. […]
+2. […]
+3. […]
 
-Cache / FPC / CDN
 
-Check | Result | Evidence
---- | --- | ---
-FPC HIT/MISS |  | 
-CDN |  | 
-HTTP/2 or HTTP/3 |  | 
+Could not verify
+- […]
 
-Backend performance (if code available)
-
-# | Title | Severity | Evidence | Recommendation | Effort
---- | --- | --- | --- | --- | ---
-1 |  |  |  |  | 
-
-All findings
-
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-1 |  |  |  |  |  | 
-
-Unable to verify
-- 
-
-Commands / pages sampled
-- 
+This document is guidance only. Retest after each change.

@@ -4,95 +4,52 @@
 
 ---
 
-SEO Check Report — [Project Name]
+Search visibility review — [Project Name]
 
-Project: [URL]
-Audit date: [YYYY-MM-DD]
-Auditor: RaveDigital
-Scope: [full SEO / sitemap-only / structured-data]
-Pages sampled: [list]
+Store / website: [URL]
+Date: [YYYY-MM-DD]
+Prepared by: RaveDigital
+Pages we checked: […]
 
-Executive summary
 
-[1–2 paragraphs]
+Summary for leadership
 
-Finding counts
+[1–2 short paragraphs: how ready the store is for Google/search, main gaps, easy wins]
 
-Severity | Count
---- | ---
-High | 
-Medium | 
-Low | 
-Info (positives) | 
 
-Head tags & meta
+How many issues we found
 
-Page | Title | Meta description | Robots | Notes
---- | --- | --- | --- | ---
-Homepage |  |  |  | 
-PLP |  |  |  | 
-PDP |  |  |  | 
+High: [N]
+Medium: [N]
+Low: [N]
 
-Heading structure (H1)
 
-Page | H1 count | H1 text | Status
---- | --- | --- | ---
-Homepage |  |  | 
-PLP |  |  | 
-PDP |  |  | 
+Search checklist (plain words)
 
-Image alt attributes
+Page titles and descriptions look useful: [OK / Needs work]
+Each key page has a clear main heading: […]
+Product/category images have useful alt text: […]
+Product pages have structured product information for search: […]
+Sitemap looks clean and not oversized: […]
+Robots / crawl rules look intentional: […]
+Internal links look clean (no messy tracking clutter): […]
 
-Page | Images total | Missing/empty alt | Status
---- | --- | --- | ---
-Homepage |  |  | 
-PLP |  |  | 
-PDP |  |  | 
 
-Structured data (JSON-LD)
+——— ISSUE CARDS ———
 
-Page | Schema types found | Gaps
---- | --- | ---
-Homepage |  | 
-PDP |  | 
-PLP |  | 
+ISSUE
+Name: […]
+Priority: High / Medium / Low
+In simple words: […]
+What this means for search / shoppers: […]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): […]
 
-Canonical URLs
 
-Page / URL | Canonical | Status
---- | --- | ---
- |  | 
+What is already working well
+- […]
 
-Sitemap
 
-Check | Result
---- | ---
-URL count | 
-File size | 
-Priority distribution | 
-Empty image alts | 
-Non-canonical IDs | 
-
-Robots.txt
-
-Issue | Evidence | Recommendation
---- | --- | ---
- |  | 
-
-Crawl / URL issues
-
-# | Title | Severity | Evidence | Recommendation
---- | --- | --- | --- | ---
-1 |  |  |  | 
-
-All findings
-
-# | Title | Severity | Evidence | Recommendation | Effort
---- | --- | --- | --- | --- | ---
-1 |  |  |  |  | 
-
-What is working
-- 
-
-Unable to verify
-- 
+Could not verify
+- […]

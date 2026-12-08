@@ -138,15 +138,3 @@ find . -perm -o+w -type d 2>/dev/null | grep -v "var/\|pub/\|generated/" | head 
 | Debug headers in production | Medium |
 | Weak password policy | Medium |
 | Missing Referrer-Policy / Permissions-Policy | Low |
-
-
-## Google Doc output
-
-After completing this skill, also produce a **Google Doc paste-ready** report using:
-
-[03-security-scan.md](../../docs/google-doc-reports/03-security-scan.md)
-
-Fill every section with evidence-backed findings. Leave unused rows blank or delete them.
-Output the filled body in chat under a heading: **Google Doc — paste below**.
-Do not invent findings.
-

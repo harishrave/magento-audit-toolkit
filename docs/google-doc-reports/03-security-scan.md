@@ -4,81 +4,55 @@
 
 ---
 
-Security Scan Report — [Project Name]
+Security review — [Project Name]
 
-Project: [URL or path]
-Audit date: [YYYY-MM-DD]
-Auditor: RaveDigital
-Scope: [headers / patch / code / full security]
-Resources: [URL / code / SSH]
-Not available: [list]
+Store / website: [URL]
+Date: [YYYY-MM-DD]
+Prepared by: RaveDigital
+What we checked: [e.g. website protections, admin safety, known updates]
+What we could not check: […]
 
-Executive summary
 
-[1–2 paragraphs: patch posture, headers, critical risks]
+Summary for leadership
 
-Finding counts
+[1–2 short paragraphs: how safe the store looks, biggest security risks, what to do first]
 
-Severity | Count
---- | ---
-Critical | 
-High | 
-Medium | 
-Low | 
 
-Patch level
+How many issues we found
 
-Check | Result | Evidence
---- | --- | ---
-bin/magento --version |  | 
-Latest APSB compared |  | 
-/magento_version public |  | 
+Must fix now: [N]
+High: [N]
+Medium: [N]
+Low: [N]
 
-Response headers
 
-Header | Expected | Observed | Status
---- | --- | --- | ---
-Strict-Transport-Security | Present |  | 
-Content-Security-Policy | Restrictive |  | 
-X-Frame-Options | SAMEORIGIN |  | 
-X-Content-Type-Options | nosniff |  | 
-Referrer-Policy | Present |  | 
-Permissions-Policy | Present |  | 
-Cache debug headers | Absent in prod |  | 
+Protection checklist (plain words)
 
-Admin & accounts
+Software updates / known security fixes: [OK / Needs attention / Could not verify]
+Public version information hidden: […]
+Strong browser security headers: […]
+Admin area hardened: […]
+Customer password rules strong enough: […]
+Sensitive files / keys handled safely: […]
 
-Check | Result | Evidence
---- | --- | ---
-Admin path not /admin |  | 
-2FA |  | 
-Password minimum length |  | 
 
-Code security patterns
+——— ISSUE CARDS ———
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-1 |  |  |  |  |  | 
+ISSUE
+Name: […]
+Priority: Must fix now / High / Medium / Low
+In simple words: […]
+What could go wrong for the business: [e.g. data risk, fraud, downtime, trust]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): […]
 
-Secrets & permissions
 
-Check | Result | Evidence
---- | --- | ---
-env.php in git history |  | 
-crypt_key present |  | 
-World-writable dirs |  | 
+What is already working well
+- […]
 
-All findings
 
-# | Title | Severity | Evidence | Recommendation | Effort | Priority
---- | --- | --- | --- | --- | --- | ---
-1 |  |  |  |  |  | 
+Could not verify
+- […]
 
-Positive controls observed
-- 
-
-Unable to verify
-- 
-
-Commands / URLs checked
-- 
+This document is guidance only. Urgent security fixes should be handled with your technical team quickly.

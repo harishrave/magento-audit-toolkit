@@ -2,74 +2,50 @@
 
 **Paste into Google Doc** — copy from the title line below to the end.
 
-Redact secrets and PII before sharing.
+Do not paste passwords, tokens, or personal customer data.
 
 ---
 
-Logs Review Audit — [Project Name]
+Error log review — [Project Name]
 
-Project: [path]
-Audit date: [YYYY-MM-DD]
-Auditor: RaveDigital
-Scope: [var/log / exception / system / payment / cron]
-Window: [last N lines / last 24h / full available]
+Project: […]
+Date: [YYYY-MM-DD]
+Prepared by: RaveDigital
+Period reviewed: [e.g. latest available logs]
 
-Executive summary
 
-[1–2 paragraphs]
+Summary for leadership
 
-Log inventory
+[1–2 short paragraphs: whether the store is throwing repeated errors, what area is affected, how urgent it is]
 
-Log | Size | Last modified | Top issue
---- | --- | --- | ---
-exception.log |  |  | 
-system.log |  |  | 
-debug.log |  |  | 
-payment / other |  |  | 
 
-Finding counts
+Log snapshot (plain words)
 
-Severity | Count
---- | ---
-Critical | 
-High | 
-Medium | 
-Low | 
+Error log health: [Quiet / Noisy / Critical repeats]
+Most affected area: [Checkout / Admin / Scheduled jobs / Payments / Other]
+Are logs growing too large without cleanup?: […]
 
-Top findings
 
-# | Title | Severity | Evidence | Likely area | Recommendation | Effort
---- | --- | --- | --- | --- | --- | ---
-1 |  |  |  |  |  | 
+How many issues we found
 
-Recurring exception clusters
+Must fix now: [N]
+High: [N]
+Medium: [N]
+Low: [N]
 
-Fingerprint | Count | First/Last | Modules / files
---- | --- | --- | ---
- |  |  | 
 
-Operational observations
+——— ISSUE CARDS ———
 
-Check | Result
---- | ---
-Log rotation | 
-debug.log in production | 
-Payment log issues | 
-Cron log issues | 
-var/report dumps | 
+ISSUE
+Name: […]
+Priority: Must fix now / High / Medium / Low
+In simple words: […]
+What this means for the business: [orders fail / admin blocked / jobs stop / …]
+What we recommend: […]
+Effort: Small / Medium / Large
+Where we saw it (for the technical team): [log name + short fingerprint]
+Suggested next: /reproduce-step for this error
 
-Mapped code references
 
-Exception / message | File(s) | Confirmed
---- | --- | ---
- |  | 
-
-Unable to verify
-- 
-
-Commands run
-- 
-
-Notes
-- Logs reviewed read-only
-- Sensitive values redacted in this document
+Could not verify
+- […]

@@ -120,3 +120,6 @@ Fill every section with evidence-backed findings. Leave unused rows blank or del
 Output the filled body in chat under a heading: **Google Doc — paste below**.
 Do not invent findings.
 
+Write the Google Doc body in **simple words** for non-technical readers.
+Put file paths / commands only under “Where we saw it (for the technical team)”.
+

@@ -14,20 +14,18 @@ for client paste. This file is a short internal outline.
 6. Roadmap: Immediate / Short / Medium
 7. Unable to verify + commands run
 
-## Finding card
+## Finding card (Google Doc — simple words)
 
 ```
-FINDING
-Title:
-Severity: Critical | High | Medium | Low
-Category: Code quality | Performance | Security | Coding standards | Inventory
-Simple summary:
-Technical detail:
-Evidence: path/file.php:line
-Risk / business impact:
-Recommendation: WHY — | HOW — | Benefit —
-Effort: S | M | L
-Priority: Immediate | Short | Medium
+ISSUE
+Name:
+Priority: Must fix now | High | Medium | Low
+Area: Code quality | Speed | Security | Standards
+In simple words:
+What could go wrong for the business:
+What we recommend:
+Effort: Small | Medium | Large
+Where we saw it (for the technical team): path/file.php:line
 ```
 
 ## Scope reminder
