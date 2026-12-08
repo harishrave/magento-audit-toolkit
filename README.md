@@ -18,7 +18,7 @@ AI agent skills for running structured code audits on Magento 2 / Adobe Commerce
 | `/logs-review` | [logs-review](skills/logs-review/) | Log audit — exception.log, system.log, debug, payment, cron; recurring error clusters |
 | `/quick-wins` | [quick-wins](skills/quick-wins/) | Low-effort fixes — security hardening, placeholder cleanup, header fixes, accessibility |
 | `/reproduce-step` | [reproduce-step](skills/reproduce-step/) | Explain error logs and provide steps to reproduce the failure |
-| `/explain-code-with-file-reference` | [explain-code-with-file-reference](skills/explain-code-with-file-reference/) | Code walkthrough — trace execution flow with exact file paths and line numbers |
+| `/explain-code-with-file-reference` | [explain-code-with-file-reference](skills/explain-code-with-file-reference/) | Code walkthrough with `file:line` — paired with `/code-audit` findings |
 | `/audit-report` | [audit-report](skills/audit-report/) | Generate report — compile findings into client-ready document with health scores |
 
 ## Google Doc reports
@@ -94,7 +94,8 @@ Open a new Agent chat in your project and type any command:
 /quick-wins                              → Extract low-effort, high-impact fixes
 /reproduce-step exception.log checkout fatal → Explain log + steps to reproduce
 /logs-review                             → Inventory log clusters first (optional)
-/explain-code-with-file-reference Vendor/Module → Understand how code works
+/explain-code-with-file-reference Vendor/Module → Understand module (then /code-audit)
+/explain-code-with-file-reference from code-audit finding path:line → Explain audit evidence
 ```
 
 ## What gets audited

@@ -211,15 +211,29 @@ Score and justify briefly:
 | Medium | InstallSchema legacy; large classes; deprecated APIs; template helpers |
 | Low | Style-only / cleanup (prefer `/phpcs-phpstan-audit` for bulk sniffs) |
 
+## Link with `/explain-code-with-file-reference`
+
+Use together:
+
+| When | Action |
+|---|---|
+| After publishing a finding | Offer `/explain-code-with-file-reference <file:line or module>` so the team can understand the flow behind the evidence |
+| User asks “what does this finding mean?” | Hand off to `/explain-code-with-file-reference` with the finding’s `file:line` — do not expand into a full redesign unless asked |
+| Explaining first, auditing second | If the user already ran explain on a module, scope `/code-audit app/code/Vendor/Module` and reuse those file refs as evidence |
+
+In each Critical/High finding card, when helpful, add:
+
+`Explain next: /explain-code-with-file-reference <path:line>`
+
 ## Related skills
 
 | Skill | When |
 |---|---|
+| `/explain-code-with-file-reference` | Trace / explain a finding’s `file:line` or module (paired skill) |
 | `/phpcs-phpstan-audit` | Deep PHPCS + PHPStan |
 | `/security-scan` | Headers / patch / broader security |
 | `/performance-scan` | Storefront weight / CWV |
 | `/reproduce-step` | Explain/reproduce a log error (not code findings) |
-| `/explain-code-with-file-reference` | Trace a module |
 | `/audit-report` | Full multi-category client report |
 | `/quick-wins` | Effort-S extract |
 

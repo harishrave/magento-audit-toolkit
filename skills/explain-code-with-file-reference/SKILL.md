@@ -1,12 +1,12 @@
 ---
 name: explain-code-with-file-reference
 description: >-
-  Explain Magento 2 / PHP code with precise file and line references.
-  Traces execution flow across controllers, models, plugins, observers,
-  layouts, and templates. Shows how modules connect, what each file does,
-  and why it matters. Use when the user says /explain-code-with-file-reference,
-  asks to explain a module, trace code flow, understand how something works,
-  or needs a walkthrough with file paths and line numbers.
+  Explain Magento 2 / PHP code with precise file and line references, linked to
+  /code-audit. Traces controllers, models, plugins, observers, layouts, and
+  templates. Use after a code-audit finding to understand the cited file:line,
+  or before /code-audit to map a module. Use when the user says
+  /explain-code-with-file-reference, asks to explain a module, trace code flow,
+  or walk through audit evidence with file paths and line numbers.
 disable-model-invocation: true
 ---
 
@@ -15,10 +15,27 @@ disable-model-invocation: true
 Explain Magento / PHP code with **exact file paths and line numbers**.
 Every explanation must cite where things happen — no vague "somewhere in the code."
 
+## Link with `/code-audit`
+
+These skills work as a pair:
+
+| Flow | What to do |
+|---|---|
+| **After `/code-audit`** | User points at a finding (`file:line` or module) → explain that path with full context, callers/callees, and why the audit flagged it |
+| **Before `/code-audit`** | User wants to understand a module first → explain it, then offer `/code-audit app/code/Vendor/Module` for formal findings |
+| **During explanation** | If clear audit issues appear, list them as **candidate findings** and recommend `/code-audit` on that scope (do not run a full audit unless asked) |
+
+Accept audit-style inputs:
+
+```
+/explain-code-with-file-reference from code-audit finding app/code/Vendor/Module/Plugin/Cart.php:42
+/explain-code-with-file-reference evidence: ObjectManager in OrderExport
+```
+
 ## How to run
 
 ```
-/explain-code-with-file-reference <module, file, or feature>
+/explain-code-with-file-reference <module, file, feature, or code-audit evidence>
 ```
 
 **Examples:**
@@ -26,19 +43,19 @@ Every explanation must cite where things happen — no vague "somewhere in the c
 ```
 /explain-code-with-file-reference app/code/Vendor/CustomCheckout
 /explain-code-with-file-reference how the checkout cart works in this project
-/explain-code-with-file-reference Ves/Megamenu navigation rendering
 /explain-code-with-file-reference app/code/Vendor/Payment/Model/Payment.php
+/explain-code-with-file-reference from code-audit finding app/code/Vendor/Module/Plugin/Cart.php:42
 ```
 
 ## Explanation workflow
 
 ```
 Explain Progress:
-- [ ] Step 1: Identify the target
+- [ ] Step 1: Identify the target (module / file / audit evidence)
 - [ ] Step 2: Map the module structure
 - [ ] Step 3: Trace execution flow
 - [ ] Step 4: Explain with references
-- [ ] Step 5: Highlight issues (if any)
+- [ ] Step 5: Link to /code-audit (candidate findings + handoff)
 ```
 
 ### Step 1: Identify the target
@@ -51,6 +68,7 @@ Determine what to explain:
 | File path (e.g., `Model/Payment.php`) | Explain file + trace callers/callees |
 | Feature (e.g., "checkout flow") | Find all related files across modules |
 | Class/method (e.g., `OrderExport::execute`) | Deep-dive with call chain |
+| `/code-audit` finding (`file:line` / title) | Open that evidence first, then explain surrounding flow |
 
 ### Step 2: Map the module structure
 
@@ -159,17 +177,25 @@ public function save(ItemInterface $item): ItemInterface
 - Explain **what it does and why** after each snippet
 - Connect files with arrows: "This calls → that file:line"
 
-### Step 5: Highlight issues (if any)
+### Step 5: Link to `/code-audit`
 
-While explaining, flag problems with severity:
+While explaining, flag **clear** problems as **candidate findings** (explanation first — not a full audit):
 
-```markdown
-⚠️ **Issue at `app/code/Vendor/Module/Model/Export.php:89`**
-Direct ObjectManager usage — should use constructor injection.
-**Severity:** High | **Effort:** S
+```
+CANDIDATE FINDING (for /code-audit)
+Title: Direct ObjectManager usage
+Severity: High
+Evidence: app/code/Vendor/Module/Model/Export.php:89
+Why it matters: Breaks DI / testability; Magento2 PHPCS will flag
+Suggested next: /code-audit app/code/Vendor/Module
 ```
 
-Only flag clear violations — this is an explanation, not an audit.
+**Handoff rules:**
+- If the user came from `/code-audit` → tie the explanation back to that finding’s `file:line` and say whether the evidence still holds
+- If explaining a module with multiple candidates → list them, then recommend:
+  `/code-audit app/code/Vendor/Module`
+- Do **not** invent audit scores or a full Google Doc report here — that belongs to `/code-audit`
+- Do **not** implement fixes unless asked
 
 ## Explanation templates
 
@@ -251,3 +277,13 @@ Captures authorized payment. Called on invoice creation.
 - Show the **connection** between files — don't explain in isolation
 - If a file is very large (500+ lines), summarize and cite key sections
 - Use the actual code from the project, not generic Magento examples
+- When audit evidence is the input, open that `file:line` before expanding the flow
+
+## Related skills
+
+| Skill | When |
+|---|---|
+| `/code-audit` | Formal findings, health scores, Google Doc finding cards on `app/` |
+| `/code-audit app/code/Vendor/Module` | After this explanation, when candidates need a full audit |
+| `/reproduce-step` | Log error explanation / reproduce steps only |
+| `/phpcs-phpstan-audit` | Deep PHPCS + PHPStan on the same module |
