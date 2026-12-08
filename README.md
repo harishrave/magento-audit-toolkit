@@ -12,7 +12,7 @@ AI agent skills for running structured code audits on Magento 2 / Adobe Commerce
 | `/security-scan` | [security-scan](skills/security-scan/) | Security-focused — patch level, APSB bulletins, CSP, HSTS, headers, XSS/SQLi patterns |
 | `/performance-scan` | [performance-scan](skills/performance-scan/) | Performance profiling — DOM size, JS/CSS weight, scripts, third-party tags, FPC |
 | `/seo-check` | [seo-check](skills/seo-check/) | SEO health — H1 tags, meta, alt attributes, JSON-LD, sitemap, robots.txt |
-| `/extension-review` | [extension-review](skills/extension-review/) | Extension audit — conflicts, maintenance, **Hyvä Theme/Checkout readiness CSV** inventory |
+| `/extension-review` | [extension-review](skills/extension-review/) | Extension audit — **CSV report** (general + optional Hyvä Theme/Checkout inventory) |
 | `/frontend-review` | [frontend-review](skills/frontend-review/) | Frontend & UX — theme architecture, WCAG accessibility, responsive, DOM complexity |
 | `/phpcs-phpstan-audit` | [phpcs-phpstan-audit](skills/phpcs-phpstan-audit/) | Static analysis — PHPCS Magento2 + PHPStan summary, patterns, module breakdown |
 | `/logs-review` | [logs-review](skills/logs-review/) | Log audit — exception.log, system.log, debug, payment, cron; recurring error clusters |
@@ -38,7 +38,7 @@ After a supported audit, the agent fills the template and outputs **Google Doc �
 | `/logs-review` | [09-logs-review.md](docs/google-doc-reports/09-logs-review.md) |
 | `/quick-wins` | [10-quick-wins.md](docs/google-doc-reports/10-quick-wins.md) |
 
-No Google Doc template: `/extension-review`, `/phpcs-phpstan-audit`, `/reproduce-step`, `/explain-code-with-file-reference`.
+No Google Doc template: `/extension-review` (CSV only), `/phpcs-phpstan-audit`, `/reproduce-step`, `/explain-code-with-file-reference`.
 
 ## Quick install
 
@@ -82,7 +82,7 @@ Open a new Agent chat in your project and type any command:
 /security-scan                           → Security-only audit
 /performance-scan                        → Performance-only audit
 /seo-check                               → SEO health check
-/extension-review                        → Extension/dependency audit
+/extension-review                        → Extension audit CSV report
 /extension-review hyva                   → Hyvä compatibility CSV inventory
 /frontend-review                         → Theme & accessibility review
 /phpcs-phpstan-audit                     → PHPCS Magento2 + PHPStan audit

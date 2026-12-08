@@ -23,7 +23,7 @@ Copy-paste ready audit report bodies for Google Docs.
 | Logs review | `/logs-review` | [09-logs-review.md](09-logs-review.md) |
 | Quick wins | `/quick-wins` | [10-quick-wins.md](10-quick-wins.md) |
 
-No Google Doc template for: `/extension-review`, `/phpcs-phpstan-audit`, `/reproduce-step`, `/explain-code-with-file-reference` (chat/CSV output only).
+No Google Doc template for: `/extension-review` (writes CSV under `audit-artifacts/`), `/phpcs-phpstan-audit`, `/reproduce-step`, `/explain-code-with-file-reference`.
 
 ## Agent instruction
 

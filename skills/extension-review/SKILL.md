@@ -2,25 +2,26 @@
 name: extension-review
 description: >-
   Review Magento 2 third-party and app/code extensions for conflicts, maintenance,
-  security, and Hyvä Theme / Hyvä Checkout readiness. Builds evidence-backed inventory
-  from composer.lock, composer.json, app/code, view/frontend Hyvä markers, and admin
-  config paths. Outputs CSV extension-hyva-compatibility inventory and findings.
-  Use when the user says /extension-review, Hyvä compatibility, extension inventory,
-  Aheadworks replacement, composer module audit, or third-party module review.
+  security, and Hyvä Theme / Hyvä Checkout readiness. Always delivers the audit
+  report as CSV under audit-artifacts/. Builds inventory from composer.lock,
+  composer.json, app/code, Hyvä markers, and admin config paths. Use when the user
+  says /extension-review, extension CSV report, Hyvä compatibility inventory,
+  Aheadworks replacement, or third-party module audit.
 disable-model-invocation: true
 ---
 
-# Extension Review — Magento Modules & Hyvä Readiness
+# Extension Review — CSV Audit Report
 
-Audit third-party and `app/code` Magento 2 extensions. Two modes:
+Audit third-party and `app/code` Magento 2 extensions.
 
-| Mode | Trigger | Output |
+**Primary deliverable: CSV** (always). No Google Doc template.
+
+| Mode | Trigger | CSV output |
 |---|---|---|
-| **General** | `/extension-review` | Findings table (conflicts, overrides, maintenance) |
-| **Hyvä inventory** | `/extension-review hyva` or Hyvä readiness ask | CSV + summary counts |
+| **General** (default) | `/extension-review` | `audit-artifacts/extension-audit-report-YYYY-MM-DD.csv` |
+| **Hyvä inventory** | `/extension-review hyva` | `audit-artifacts/extension-hyva-compatibility-inventory-YYYY-MM-DD.csv` |
 
-**Exclude Magento core** unless the user lists specific core modules.
-
+**Exclude Magento core** unless the user lists specific core modules.  
 **Never invent** versions, Hyvä compat claims, or Aheadworks replacements.
 
 ## How to run
@@ -33,9 +34,14 @@ Audit third-party and `app/code` Magento 2 extensions. Two modes:
 /extension-review composer-only
 ```
 
-## Mandatory evidence sources
+## CSV delivery rules (mandatory)
 
-Use only what exists — mark **"Unable to verify"** when missing:
+1. Create `audit-artifacts/` if missing
+2. Write the CSV file for the active mode (exact headers — see references)
+3. In chat: short summary only (row counts, top risks, CSV path) — **do not** replace the CSV with markdown tables as the report
+4. If evidence is missing for a field → `Unable to verify` (or blank where the column allows)
+
+## Mandatory evidence sources
 
 | Source | Use for |
 |---|---|
@@ -47,7 +53,6 @@ Use only what exists — mark **"Unable to verify"** when missing:
 | Vendor docs / `composer suggest` / `*-hyva` packages | Published Hyvä / Hyvä Checkout compat |
 
 ```bash
-# Inventory helpers
 test -f composer.lock && echo "lock: yes" || echo "lock: missing"
 bin/magento module:status --enabled 2>/dev/null | sort
 ls -d app/code/*/* 2>/dev/null | sort
@@ -57,65 +62,58 @@ find vendor app/code -iname "*hyva*" 2>/dev/null | head -100
 
 ---
 
-## Mode A — General extension review
+## Mode A — General extension review → CSV
+
+**Output:** `audit-artifacts/extension-audit-report-YYYY-MM-DD.csv`  
+**Spec:** [references/extension-audit-csv-spec.md](references/extension-audit-csv-spec.md)
 
 ```
 Progress:
-- [ ] Inventory modules
-- [ ] Composer audit
-- [ ] Core overrides
-- [ ] Plugins / observers
-- [ ] Conflicts
-- [ ] Maintenance
-- [ ] Findings
+- [ ] Inventory modules (composer + app/code; exclude Magento core)
+- [ ] Resolve versions + enabled/disabled
+- [ ] Composer audit / outdated / abandoned
+- [ ] Core preferences, around plugins, observers, FE templates
+- [ ] Conflicts / maintenance flags
+- [ ] Write extension-audit-report CSV
+- [ ] Chat summary (counts + CSV path + top findings)
 ```
 
-### Inventory & categorize
+### Checks
 
 ```bash
 bin/magento module:status --enabled 2>/dev/null | sort
 bin/magento module:status --disabled 2>/dev/null | sort
-ls vendor/ | grep -v "magento\|composer\|autoload\|bin\|laminas\|symfony\|monolog\|php" | sort
-```
-
-| Category | Typical FE / Hyvä impact |
-|---|---|
-| Custom (in-house) | High if storefront templates |
-| Navigation / megamenu | High — often Luma HTML/RequireJS |
-| Search / autocomplete | Medium–High storefront |
-| Payments | Checkout FE + often Backend APIs |
-| Analytics / tags | Storefront JS; often keep + QA |
-| Layered nav / brand | High PLP templates |
-| B2B / quotes | Admin + storefront / checkout |
-| CMS / lookbook / widgets | High storefront |
-
-### Composer / overrides / conflicts
-
-```bash
 composer audit 2>/dev/null
 composer outdated --direct 2>/dev/null
 rg "<preference " app/code/ vendor/ --glob "di.xml" -n | grep -v "vendor/magento" | head -50
 rg "type=\"around\"|<plugin " app/code/ --glob "di.xml" -n -i | head -50
 rg "<observer " app/code/ --glob "events.xml" -n | head -50
+find path/to/module -path "*/view/frontend/*" 2>/dev/null | head -20
 ```
 
 Watch for: stacked captcha, overlapping analytics, checkout JS on global pages,
-dead payment modules still enabled, megamenu HTML bloat, abandoned packages.
+dead payment modules, megamenu FE risk, abandoned packages.
 
-### Findings format
+### Categories
 
-```markdown
-| Module | Vendor | Version | Purpose | Upgrade risk | Finding |
-| # | Title | Severity | Evidence | Recommendation | Effort |
+Custom / Navigation / Search / Payments / Analytics / Layered nav / B2B / CMS / Other
+
+### After CSV — chat summary
+
+```
+Extension audit CSV: audit-artifacts/extension-audit-report-YYYY-MM-DD.csv
+Rows: N
+Severity counts: Critical X | High X | Medium X | Low X
+Top risks: …
+Parent vs child packages: …
 ```
 
 ---
 
-## Mode B — Hyvä Theme / Hyvä Checkout readiness inventory
+## Mode B — Hyvä Theme / Hyvä Checkout readiness → CSV
 
-Assess **all third-party and app/code** extensions for Hyvä Theme / Hyvä Checkout readiness.
-
-### Progress
+**Output:** `audit-artifacts/extension-hyva-compatibility-inventory-YYYY-MM-DD.csv`  
+**Spec:** [references/hyva-csv-spec.md](references/hyva-csv-spec.md)
 
 ```
 Hyvä Inventory Progress:
@@ -125,123 +123,81 @@ Hyvä Inventory Progress:
 - [ ] Resolve admin Configuration paths (or N/A)
 - [ ] Fill Hyvä enums + Required Action
 - [ ] Apply Aheadworks replacement rules
-- [ ] Write CSV
+- [ ] Write Hyvä CSV
 - [ ] Summarize counts + parent/child packages
 ```
 
-### Step 1: Build the inventory list
+### Build list
 
-Include:
-- Non-Magento packages from `composer.lock` that register Magento modules
-- Every `app/code/Vendor/Module`
-- Disabled third-party modules if still in codebase (note disabled in Comment)
+Include non-Magento `composer.lock` modules + every `app/code/Vendor/Module`.  
+Note disabled modules in Comment. Exclude user-named parents.  
+Inventory **children** as rows; summarize parents after CSV.
 
-Exclude:
-- `Magento_*` / `PayPal_Braintree` only if they are Magento-metapackage core — follow user list if they want core exceptions
-- Parent packages the user names with `exclude ...`
-
-Map **parent products vs child modules**: metapackages, multi-module packages, required helpers, shared libs. Inventory **children** as rows; summarize parents after CSV.
-
-### Step 2: Versions (evidence only)
+### Versions (evidence only)
 
 ```bash
-# Package version from lock
 composer show vendor/package 2>/dev/null
-# Or parse composer.lock "name" / "version"
-
-# app/code
 cat app/code/Vendor/Module/composer.json 2>/dev/null
 rg "setup_version|schema_version" app/code/Vendor/Module/etc/module.xml -n
 ```
 
-If version cannot be proven → `Unable to verify` in Installed version (do not guess).
-
-### Step 3: Frontend / Hyvä detection
+### Frontend / Hyvä detection
 
 ```bash
-# Storefront templates / layout for a module
 find path/to/module -path "*/view/frontend/*" 2>/dev/null | head -50
-
-# Hyvä markers (in-package)
 find path/to/module -iname "*hyva*" 2>/dev/null
 rg -l "hyva_|hyva\.|Hyva\\\\" path/to/module --glob "*.{xml,phtml,js}" 2>/dev/null
-
-# Published compat packages in project
 rg '"[^"]*hyva[^"]*"' composer.lock composer.json 2>/dev/null | head -80
 composer show 2>/dev/null | rg -i hyva
 ```
 
-**Yes** = Hyvä path exists: in-package Hyvä assets **OR** a published `*-hyva` / Hyvä Checkout compat package present or documented for this product.  
-**No** = Frontend impact and no reliable Hyvä path.  
-Do not claim Yes from marketing copy alone without package/docs evidence.
+**Yes** = in-package Hyvä assets OR published `*-hyva` / Hyvä Checkout package (evidence).  
+**No** = FE impact, no reliable Hyvä path.
 
-### Step 4: Admin Configuration path
+### Admin Configuration path
 
 ```bash
 rg "section id=|tab id=|resource=" path/to/module/etc/adminhtml/system.xml -n
 rg "<add |id=" path/to/module/etc/adminhtml/menu.xml -n
 ```
 
-Use a **real** admin path style string when known (e.g. `Stores > Configuration > Vendor > Feature`). If none → `N/A`.
+Real path or `N/A`.
 
-### Step 5: Fill CSV enums
-
-**Output file:**
-
-```
-audit-artifacts/extension-hyva-compatibility-inventory-YYYY-MM-DD.csv
-```
-
-Create `audit-artifacts/` if needed. Use **exact headers** (see [references/hyva-csv-spec.md](references/hyva-csv-spec.md)).
-
-#### Enum pairing (mandatory)
+### Enum pairing (mandatory)
 
 | Hyva Compatible | Needs compatibility / has frontend templates |
 |---|---|
 | `Backend only` | `Backend` |
 | `Yes` | `Already compatible` |
 | `Checkout only` | `Checkout` |
-| `No` | `No` (or `Checkout` if the gap is checkout-only UI) |
+| `No` | `No` (or `Checkout` if gap is checkout-only UI) |
 
-Definitions:
-- **Backend only** — admin/API/cron only; no storefront FE templates that block Hyvä
-- **Yes** — Hyvä path exists (in-package assets OR published `*-hyva` / Hyvä Checkout package)
-- **Checkout only** — impact limited to checkout; Hyvä Checkout path may differ from Theme
-- **No** — FE impact, no reliable Hyvä path
+### Aheadworks replacement rules
 
-#### Required Action (actionable)
+Mark **Aheadworks replacement = Yes** only for **strong like-for-like** product swaps.
 
-Examples: install compat package `vendor/module-hyva`; rewrite storefront templates; replace with X; QA on Hyvä storefront; keep (backend only); remove unused module.
+1. Search Aheadworks Magento 2 catalog + Hyvä add-on list for that job  
+2. Confirm strong feature overlap  
+3. Prefer AW products with published Hyvä / Hyvä Checkout add-on  
+4. Partial overlap → **No**; note gap in Required Action  
+5. Do not invent AW swaps for payments, carriers, Meta/ads, GTM/GA4, or feed exporters unless a clear AW product exists  
 
-### Step 6: Aheadworks replacement rules
+When **No**: leave Aheadworks Extension and Notes **blank**.
 
-Mark **Aheadworks replacement = Yes** only for **strong like-for-like** product swaps (same core merchant job).
+### After Hyvä CSV — summary
 
-How to find AW replacements:
-1. Search Aheadworks Magento 2 catalog + Hyvä add-on list for that job
-2. Confirm strong feature overlap (not a similarly named different product)
-3. Prefer AW products with a published Hyvä / Hyvä Checkout add-on
-4. Partial overlap → keep **No**; note gap in Required Action
-5. Do not invent AW swaps for payments, carrier engines, Meta/ads sync, GTM/GA4, or feed exporters unless a clear AW product exists
-
-When **No**: leave **Aheadworks replacement Extension** and **Notes** blank.
-
-### Step 7: After CSV — summary (required)
-
-1. **Counts:** total rows; counts per `Hyva Compatible` enum; Aheadworks replacement Yes count  
-2. **Parent vs child:** list metapackages / multi-module packages / helpers / shared libs and which child rows they own  
-3. Exclude any parents the user named  
-4. Optional findings: dead modules, FE-heavy blockers for Hyvä migration, stacked analytics/captcha
+1. Total rows; counts per `Hyva Compatible`; Aheadworks Yes count  
+2. Parent vs child packages  
+3. CSV path  
 
 ---
 
 ## Quality bar
 
-- Exact CSV enums and headers
+- Always write CSV to `audit-artifacts/`
+- Exact headers per mode spec
 - Evidence-based versions only
-- Real admin config paths or `N/A`
-- Actionable Required Action every row
-- AW Extension / Notes blank when Aheadworks replacement = No
+- Actionable Recommendation / Required Action
 - No invented Hyvä compat or AW swaps
 
 ## Related skills
@@ -249,10 +205,11 @@ When **No**: leave **Aheadworks replacement Extension** and **Notes** blank.
 | Next | Skill |
 |---|---|
 | Verify a row | `/reproduce-step` |
-| Static analysis on a module | `/phpcs-phpstan-audit` |
-| Explain module code | `/explain-code-with-file-reference` |
-| Client report | `/audit-report` |
+| Static analysis | `/phpcs-phpstan-audit` |
+| Explain module | `/explain-code-with-file-reference` |
+| Full client report | `/audit-report` |
 
 ## Additional resources
 
-- CSV columns, enums, examples: [references/hyva-csv-spec.md](references/hyva-csv-spec.md)
+- General CSV: [references/extension-audit-csv-spec.md](references/extension-audit-csv-spec.md)
+- Hyvä CSV: [references/hyva-csv-spec.md](references/hyva-csv-spec.md)
